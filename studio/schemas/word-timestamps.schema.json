@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "word-timestamps.schema.json",
+  "title": "Sound Designer Word-Level Timestamps Schema",
+  "description": "Validates both bare @remotion/captions Caption[] arrays (e.g. out/captions/jfk-test/captions-words.json) and Studio project word-timestamps.json envelopes.",
+  "definitions": {
+    "wordTimestamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "startMs", "endMs"],
+      "properties": {
+        "text": { "type": "string" },
+        "startMs": { "type": "number", "minimum": 0 },
+        "endMs": { "type": "number", "minimum": 0 },
+        "timestampMs": { "type": ["number", "null"], "minimum": 0 },
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "pageBreakAfter": { "type": "boolean" },
+        "startFrame": { "type": "integer", "minimum": 0 },
+        "endFrame": { "type": "integer", "minimum": 0 },
+        "speaker": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "array",
+      "items": { "$ref": "#/definitions/wordTimestamp" }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "language", "words"],
+      "properties": {
+        "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "language": { "type": "string", "minLength": 2, "maxLength": 10 },
+        "source_audio": { "type": ["string", "null"] },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "engine": { "type": "string" },
+        "model": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["TRANSCRIBED", "NOT_TESTED", "NO_AUDIO_INPUT"]
+        },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "words": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/wordTimestamp" }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "simulated": true,
+  "project_id": "demo-simulated-studio",
+  "title": {
+    "en": "Simulated 8-Agent Production Cycle (Demo Data)",
+    "vi": "Chu trình mô phỏng 8 Agent (Dữ liệu Demo)"
+  },
+  "steps": [
+    { "id": 1, "delay_ms": 600, "actor": 0, "kind": "start", "model": "inherit (demo)", "task": { "en": "D01 Intake brief & create plan", "vi": "D01 Tiếp nhận brief & lập kế hoạch" }, "bubble": { "en": "Starting project!", "vi": "Bắt đầu dự án nhé!" } },
+    { "id": 2, "delay_ms": 900, "actor": 0, "kind": "sent", "target": 1, "task": { "en": "D01 production-brief.md", "vi": "D01 production-brief.md" }, "bubble": { "en": "Need 3 strong hooks!", "vi": "Tìm giúp 3 hook nhé!" } },
+    { "id": 3, "delay_ms": 700, "actor": 1, "kind": "received", "model": "pro (demo)", "task": { "en": "D01 production-brief.md", "vi": "D01 production-brief.md" } },
+    { "id": 4, "delay_ms": 700, "actor": 1, "kind": "update", "task": { "en": "D01 Ranked 10 hooks, picked top 3", "vi": "D01 Viết 10 hook, chọn 3 tốt nhất" } },
+    { "id": 5, "delay_ms": 900, "actor": 1, "kind": "sent", "target": 2, "task": { "en": "D01 hook-candidates.json", "vi": "D01 hook-candidates.json" }, "bubble": { "en": "Hooks ready for script!", "vi": "Gửi hook viết kịch bản!" } },
+    { "id": 6, "delay_ms": 700, "actor": 2, "kind": "received", "model": "pro (demo)", "task": { "en": "D01 hook-candidates.json", "vi": "D01 hook-candidates.json" } },
+    { "id": 7, "delay_ms": 800, "actor": 2, "kind": "update", "task": { "en": "D01 Wrote 9-col script (12s)", "vi": "D01 Xong kịch bản 9 cột (12s)" } },
+    { "id": 8, "delay_ms": 900, "actor": 2, "kind": "sent", "target": 3, "task": { "en": "D01 script-final.md", "vi": "D01 script-final.md" }, "bubble": { "en": "Script ready to direct!", "vi": "Gửi đạo diễn lên cảnh!" } },
+    { "id": 9, "delay_ms": 700, "actor": 3, "kind": "received", "model": "pro (demo)", "task": { "en": "D01 script-final.md", "vi": "D01 script-final.md" } },
+    { "id": 10, "delay_ms": 800, "actor": 3, "kind": "update", "task": { "en": "D01 Built storyboard & shot list", "vi": "D01 Hoàn tất storyboard & shot list" } },
+    { "id": 11, "delay_ms": 900, "actor": 3, "kind": "sent", "target": 4, "task": { "en": "D01 shot-list.csv", "vi": "D01 shot-list.csv" }, "bubble": { "en": "Please curate visuals!", "vi": "Chọn footage & màu nhé!" } },
+    { "id": 12, "delay_ms": 700, "actor": 4, "kind": "received", "model": "flash (demo)", "task": { "en": "D01 shot-list.csv", "vi": "D01 shot-list.csv" } },
+    { "id": 13, "delay_ms": 900, "actor": 3, "kind": "sent", "target": 5, "task": { "en": "D01 audio-cues.md", "vi": "D01 audio-cues.md" }, "bubble": { "en": "Sync captions & SFX!", "vi": "Đồng bộ âm thanh nhé!" } },
+    { "id": 14, "delay_ms": 700, "actor": 5, "kind": "received", "model": "flash (demo)", "task": { "en": "D01 audio-cues.md", "vi": "D01 audio-cues.md" } },
+    { "id": 15, "delay_ms": 750, "actor": 4, "kind": "sent", "target": 6, "task": { "en": "D01 selected-clips.json", "vi": "D01 selected-clips.json" }, "bubble": { "en": "Clips ready to cut!", "vi": "Gửi clip vào phòng dựng!" } },
+    { "id": 16, "delay_ms": 750, "actor": 5, "kind": "sent", "target": 6, "task": { "en": "D01 captions.json", "vi": "D01 captions.json" }, "bubble": { "en": "Captions & ducking done!", "vi": "Xong phụ đề & ducking!" } },
+    { "id": 17, "delay_ms": 700, "actor": 6, "kind": "received", "model": "pro (demo)", "task": { "en": "D01 Assets & captions received", "vi": "D01 Đã nhận clip & phụ đề" } },
+    { "id": 18, "delay_ms": 900, "actor": 6, "kind": "update", "task": { "en": "D01 Rendered preview-v1.mp4", "vi": "D01 Đã xuất preview-v1.mp4" } },
+    { "id": 19, "delay_ms": 900, "actor": 6, "kind": "sent", "target": 7, "task": { "en": "D01 preview-v1.mp4", "vi": "D01 preview-v1.mp4" }, "bubble": { "en": "Ready for QA review!", "vi": "Nhờ kiểm duyệt giúp nhé!" } },
+    { "id": 20, "delay_ms": 700, "actor": 7, "kind": "received", "model": "pro (demo)", "task": { "en": "D01 preview-v1.mp4", "vi": "D01 preview-v1.mp4" } },
+    { "id": 21, "delay_ms": 1100, "actor": 7, "kind": "blocked", "task": { "en": "D01 QA FAIL (63/100): safe-zone & black frame", "vi": "D01 Lỗi QA (63/100): safe zone & frame đen" }, "bubble": { "en": "Fix safe zone & black frame!", "vi": "Lỗi safe zone, sửa lại nhé!" } },
+    { "id": 22, "delay_ms": 1000, "actor": 7, "kind": "sent", "target": 6, "task": { "en": "D01 revision-requests.json (REV-001)", "vi": "D01 revision-requests.json (REV-001)" }, "bubble": { "en": "Returning for revision!", "vi": "Trả lại sửa lỗi nhé!" } },
+    { "id": 23, "delay_ms": 700, "actor": 6, "kind": "received", "task": { "en": "D01 revision-requests.json (REV-001)", "vi": "D01 revision-requests.json (REV-001)" } },
+    { "id": 24, "delay_ms": 900, "actor": 6, "kind": "update", "task": { "en": "D01 Fixed safe zone & rendered v2", "vi": "D01 Đã sửa safe zone & xuất v2" } },
+    { "id": 25, "delay_ms": 900, "actor": 6, "kind": "sent", "target": 7, "task": { "en": "D01 preview-v2.mp4", "vi": "D01 preview-v2.mp4" }, "bubble": { "en": "Resubmitting v2 fixed!", "vi": "Gửi lại bản v2 đã sửa!" } },
+    { "id": 26, "delay_ms": 700, "actor": 7, "kind": "received", "task": { "en": "D01 preview-v2.mp4", "vi": "D01 preview-v2.mp4" } },
+    { "id": 27, "delay_ms": 800, "actor": 7, "kind": "done", "task": { "en": "D01 QA PASS (96/100)", "vi": "D01 Đạt QA (96/100)" }, "bubble": { "en": "96/100 — Approved!", "vi": "96/100 — Duyệt nhé!" } },
+    { "id": 28, "delay_ms": 900, "actor": 7, "kind": "sent", "target": 0, "task": { "en": "D01 final-approval.json", "vi": "D01 final-approval.json" }, "bubble": { "en": "Ready for delivery!", "vi": "Đủ điều kiện bàn giao!" } },
+    { "id": 29, "delay_ms": 700, "actor": 0, "kind": "received", "task": { "en": "D01 final-approval.json", "vi": "D01 final-approval.json" } },
+    { "id": 30, "delay_ms": 900, "actor": 0, "kind": "done", "task": { "en": "D01 Delivery package ready", "vi": "D01 Đã sẵn sàng bàn giao" }, "bubble": { "en": "Great work, team!", "vi": "Cả ekip làm tốt lắm!" } }
+  ]
+}

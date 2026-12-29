@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify Quick Demo prerequisites (Python stdlib only)
+        run: python3 scripts/verify.py --mode demo --json
+
+      - name: Run Pixel Office backend & HTTP integration tests
+        run: python3 -m unittest discover -s pixel-office/tests -v
+
+      - name: Install Node.js dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Validate studio config, agents, skills, schemas & memory
+        run: node studio/tools/validate-studio.mjs --json
+
+      - name: Run secret & privacy leak scanner
+        run: node studio/tools/secret-scan.mjs --json
+
+      - name: Run studio Node.js test suite
+        run: node --test studio/tests/studio.test.mjs
+
+      - name: Lint and type-check Remotion source
+        run: npm run lint

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "brand_id": "sample-brand",
+  "brand_name": "Sample Campaign Brand",
+  "profile_type": "campaign-brand",
+  "owner": "Sample Organization",
+  "language": "en",
+  "platform": "TikTok",
+  "description": "Generic example campaign profile demonstrating how to isolate commercial campaign rules, palettes, and prohibitions from your personal channel.",
+  "target_audience": {
+    "primary": "Students and young consumers",
+    "demographics": ["18-26", "University students"],
+    "platform": "TikTok",
+    "pain_points": ["Dry product ads", "Unclear real-life value"]
+  },
+  "visual_identity": {
+    "palette": [
+      { "name": "Campaign Coral", "role": "primary", "value": "#E76481", "usage": "Campaign highlights" },
+      { "name": "Soft Lavender", "role": "secondary", "value": "#8664ED", "usage": "Supporting visuals" },
+      { "name": "Pure White", "role": "accent", "value": "#FFFFFF", "usage": "Clean contrast" },
+      { "name": "Blush White", "role": "background", "value": "#FFF8FB", "usage": "Light surfaces" },
+      { "name": "Deep Plum", "role": "text-primary", "value": "#2A1B3D", "usage": "Primary copy" }
+    ],
+    "typography": {
+      "title_font": "Be Vietnam Pro",
+      "body_font": "Montserrat",
+      "vietnamese_required": true,
+      "max_caption_lines": 2
+    },
+    "logo_rules": {
+      "allow_modification": false,
+      "official_asset_required": true,
+      "notes": "Never alter official brand logos."
+    }
+  },
+  "voice_and_style": {
+    "tone_keywords": ["positive", "approachable", "story-driven", "trustworthy"],
+    "preferred_storytelling": ["Before-After-Bridge", "Personal Storytelling"],
+    "voiceover_preference": "User-provided voiceover recordings",
+    "editing_pace": "Lively short-form pacing synced to narration",
+    "avoid_patterns": ["Hard-sell feature lists", "Unverified promotional numbers"]
+  },
+  "campaign_rules": {
+    "mandatory_rules": [
+      "Follow the campaign color palette strictly within this project.",
+      "Maintain a positive, approachable, human tone.",
+      "Prioritize real user stories or verified scenarios only.",
+      "Track and honor brand feedback independently in memory."
+    ],
+    "prohibitions": [
+      "Do not mention competitor brands unless the brief explicitly requests comparison.",
+      "Do not inject unrelated topics outside the campaign brief.",
+      "Never invent promotional discounts or unverified numbers.",
+      "Never alter official brand logos.",
+      "Never fabricate achievements or contribution figures."
+    ],
+    "scope_note": "Example campaign profile — applies ONLY when a project explicitly selects --brand sample-brand."
+  },
+  "isolation_policy": {
+    "apply_only_when_brief_matches": true,
+    "do_not_leak_to_global_preferences": true,
+    "notes": "Campaign rules must never leak into creator-default or other brands."
+  },
+  "updated_at": "2026-12-29T00:00:00Z"
+}

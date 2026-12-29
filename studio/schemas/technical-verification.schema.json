@@ -1,0 +1,174 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "technical-verification.schema.json",
+  "title": "Quality Controller Technical Video Verification Schema",
+  "description": "Validates technical-verification.json produced by studio/tools/technical-video-qa.py (FFprobe, blackdetect, freezedetect, ebur128/volumedetect, safe-zone & frame extraction).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "video_path",
+    "verified_at",
+    "playable",
+    "ffprobe",
+    "black_frames",
+    "freeze_frames",
+    "audio",
+    "frame_inspection",
+    "spec_checks",
+    "verdict"
+  ],
+  "definitions": {
+    "intervalEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_sec", "end_sec", "duration_sec"],
+      "properties": {
+        "start_sec": { "type": "number", "minimum": 0 },
+        "end_sec": { "type": "number", "minimum": 0 },
+        "duration_sec": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "video_path": { "type": "string", "minLength": 1 },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "file_size_bytes": { "type": "integer", "minimum": 0 },
+    "verified_at": { "type": "string", "format": "date-time" },
+    "playable": { "type": "boolean" },
+    "ffprobe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "aspect_ratio",
+        "fps",
+        "duration_sec",
+        "video_codec",
+        "pixel_format",
+        "container",
+        "has_audio",
+        "audio_codec"
+      ],
+      "properties": {
+        "width": { "type": ["integer", "null"], "minimum": 1 },
+        "height": { "type": ["integer", "null"], "minimum": 1 },
+        "aspect_ratio": { "type": ["string", "null"] },
+        "fps": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "duration_sec": { "type": ["number", "null"], "minimum": 0 },
+        "video_codec": { "type": ["string", "null"] },
+        "pixel_format": { "type": ["string", "null"] },
+        "container": { "type": ["string", "null"] },
+        "has_audio": { "type": "boolean" },
+        "audio_codec": { "type": ["string", "null"] },
+        "bitrate_kbps": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "black_frames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "intervals"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "intervals": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/intervalEvent" }
+        }
+      }
+    },
+    "freeze_frames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "intervals"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "intervals": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/intervalEvent" }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["has_audio", "status"],
+      "properties": {
+        "has_audio": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["PASS", "FAIL", "SILENT_VIDEO", "NOT_TESTED"] },
+        "integrated_lufs": { "type": ["number", "null"] },
+        "true_peak_dbtp": { "type": ["number", "null"] },
+        "mean_volume_db": { "type": ["number", "null"] },
+        "max_volume_db": { "type": ["number", "null"] },
+        "clipping_detected": { "type": ["boolean", "null"] }
+      }
+    },
+    "frame_inspection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frames_extracted", "contact_sheet_path", "safe_zone_checked"],
+      "properties": {
+        "frames_extracted": { "type": "integer", "minimum": 0 },
+        "frame_paths": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "contact_sheet_path": { "type": ["string", "null"] },
+        "safe_zone_checked": { "type": "boolean" },
+        "safe_zone_warnings": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "spec_checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resolution_ok",
+        "fps_ok",
+        "codec_ok",
+        "pixel_format_ok",
+        "duration_ok",
+        "no_black_frames",
+        "no_unexpected_freezes"
+      ],
+      "properties": {
+        "resolution_ok": { "type": "boolean" },
+        "fps_ok": { "type": "boolean" },
+        "codec_ok": { "type": "boolean" },
+        "pixel_format_ok": { "type": "boolean" },
+        "duration_ok": { "type": "boolean" },
+        "no_black_frames": { "type": "boolean" },
+        "no_unexpected_freezes": { "type": "boolean" },
+        "audio_ok": { "type": ["boolean", "null"] }
+      }
+    },
+    "blocking_defects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "WRONG_BRAND_INFO",
+          "WRONG_PROMO_OR_FACT",
+          "PII_LEAK",
+          "MISSING_MANDATORY_ASSET",
+          "CORRUPTED_AUDIO",
+          "UNPLAYABLE_VIDEO",
+          "SEVERE_SUBTITLE_ERROR",
+          "UNAUTHORIZED_ASSET",
+          "WRONG_OUTPUT_FORMAT"
+        ]
+      }
+    },
+    "verdict": { "type": "string", "enum": ["PASS", "FAIL"] },
+    "passed": { "type": "boolean" },
+    "notes": { "type": "string" }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "storyboard.schema.json",
+  "title": "Film Director Storyboard Schema",
+  "description": "Validates storyboard.json produced by Agent 02 (Film Director) specifying scene-by-scene shot type, camera movement, emotion, framing, and timing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "title",
+    "aspect_ratio",
+    "total_duration_sec",
+    "scenes"
+  ],
+  "definitions": {
+    "storyboardScene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene_id",
+        "scene_number",
+        "start_sec",
+        "end_sec",
+        "duration_sec",
+        "shot_type",
+        "camera_movement",
+        "emotion",
+        "visual_description",
+        "transition_out"
+      ],
+      "properties": {
+        "scene_id": { "type": "string", "minLength": 1 },
+        "scene_number": { "type": "integer", "minimum": 1 },
+        "start_sec": { "type": "number", "minimum": 0 },
+        "end_sec": { "type": "number", "minimum": 0 },
+        "duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+        "shot_type": {
+          "type": "string",
+          "enum": [
+            "extreme-close-up",
+            "close-up",
+            "medium-close-up",
+            "medium-shot",
+            "medium-wide",
+            "wide-shot",
+            "pov",
+            "over-the-shoulder",
+            "insert",
+            "motion-graphic",
+            "screen-recording",
+            "b-roll"
+          ]
+        },
+        "camera_movement": {
+          "type": "string",
+          "enum": [
+            "static",
+            "subtle-drift",
+            "zoom-in",
+            "zoom-out",
+            "pan-left",
+            "pan-right",
+            "tilt-up",
+            "tilt-down",
+            "handheld",
+            "dolly-in",
+            "dolly-out",
+            "whip-pan"
+          ]
+        },
+        "emotion": { "type": "string", "minLength": 1 },
+        "visual_description": { "type": "string", "minLength": 1 },
+        "subject_action": { "type": "string" },
+        "dialogue_or_vo": { "type": "string" },
+        "on_screen_text": { "type": "string" },
+        "audio_cue": { "type": "string" },
+        "lighting_notes": { "type": "string" },
+        "safe_zone_notes": { "type": "string" },
+        "transition_out": { "type": "string", "minLength": 1 },
+        "asset_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "aspect_ratio": { "type": "string", "pattern": "^\\d+:\\d+$" },
+    "fps": { "type": "integer", "minimum": 1 },
+    "total_duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+    "visual_concept": { "type": "string" },
+    "pacing_strategy": { "type": "string" },
+    "style_preset_ref": { "type": ["string", "null"] },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/storyboardScene" }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

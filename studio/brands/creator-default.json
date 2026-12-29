@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "brand_id": "creator-default",
+  "brand_name": "Creator Default Channel",
+  "profile_type": "creator-channel",
+  "owner": "Your Name",
+  "language": "en",
+  "platform": "TikTok / Reels / Shorts",
+  "description": "Neutral starter channel profile for short-form educational and storytelling videos. Customize colors, tone, fonts, and rules for your own channel.",
+  "target_audience": {
+    "primary": "Young adults and creators on short-form vertical video platforms",
+    "demographics": ["18-30", "Students", "Early-career creators"],
+    "platform": "TikTok / Reels / Shorts",
+    "pain_points": ["Information overload", "Boring slide-style tutorials"]
+  },
+  "visual_identity": {
+    "palette": [
+      { "name": "Studio Violet", "role": "primary", "value": "#7754EA", "usage": "Headers and badges" },
+      { "name": "Mint Teal", "role": "secondary", "value": "#329D87", "usage": "Secondary accents" },
+      { "name": "Warm Amber", "role": "accent", "value": "#FFBF49", "usage": "Highlights and callouts" },
+      { "name": "Warm White", "role": "background", "value": "#FFFDF9", "usage": "Clean light background" },
+      { "name": "Studio Ink", "role": "text-primary", "value": "#28253D", "usage": "Body and title text" }
+    ],
+    "typography": {
+      "title_font": "Be Vietnam Pro",
+      "body_font": "Montserrat",
+      "vietnamese_required": true,
+      "max_caption_lines": 2
+    },
+    "logo_rules": {
+      "allow_modification": false,
+      "official_asset_required": false,
+      "notes": "Use your own channel logo if desired."
+    }
+  },
+  "voice_and_style": {
+    "tone_keywords": ["authentic", "conversational", "clear", "engaging"],
+    "preferred_storytelling": ["Hook-Problem-Solution-CTA", "Curiosity-Reveal-Payoff"],
+    "voiceover_preference": "User-provided voiceover recordings",
+    "editing_pace": "Snappy 2.0-3.5s visual rhythm with purposeful motion",
+    "avoid_patterns": ["Robotic ad copy", "Static PowerPoint slides", "Fake app UI mockups"]
+  },
+  "campaign_rules": {
+    "mandatory_rules": [
+      "Lead with a clear hook in the first 3 seconds.",
+      "Respect 9:16 safe zones (top>=150, right>=160, left>=60, bottom>=380).",
+      "Keep captions readable (max 2 lines) with full Vietnamese diacritic safety."
+    ],
+    "prohibitions": [
+      "Never fabricate personal achievements, metrics, or user testimonials.",
+      "No copyrighted music ripped from reference videos.",
+      "No automated posting without explicit human review."
+    ],
+    "scope_note": "Starter profile for personal creator content; duplicate for client campaigns."
+  },
+  "isolation_policy": {
+    "apply_only_when_brief_matches": true,
+    "do_not_leak_to_global_preferences": true,
+    "notes": "Keep campaign-specific restrictions isolated per brand profile."
+  },
+  "updated_at": "2026-12-29T00:00:00Z"
+}

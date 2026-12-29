@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pixel Agent Studio • Virtual Office</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo">08</div>
+    <strong>Pixel <b>Agent Studio</b></strong>
+    <div class="mode-switch" role="group" aria-label="Mode">
+      <button id="btn-demo" class="mode-btn">DEMO</button>
+      <button id="btn-live" class="mode-btn">LIVE</button>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button id="btn-en" class="lang-btn">EN</button>
+      <button id="btn-vi" class="lang-btn">VI</button>
+    </div>
+    <span id="tag" class="push">...</span>
+  </header>
+
+  <div id="mode-banner" class="banner demo"></div>
+
+  <main>
+    <nav>
+      <div>
+        <small id="eyebrow">MULTI-AGENT PRODUCTION / STUDIO 08</small>
+        <h1 id="headline">Pixel Art Virtual Office</h1>
+      </div>
+      <div class="push nav-right">
+        <span id="last-updated" class="meta-pill"></span>
+        <select id="choose" aria-label="Project"></select>
+      </div>
+    </nav>
+
+    <article>
+      <section>
+        <div class="floor">
+          <canvas width="1920" height="1240" id="c"></canvas>
+        </div>
+        <footer>
+          <button id="btn-play" class="main"></button>
+          <button id="btn-restart"></button>
+          <button id="btn-all"></button>
+          <button id="btn-speed">1×</button>
+          <b id="count" class="push"></b>
+        </footer>
+      </section>
+
+      <aside>
+        <h3 id="h-report">Agent Report</h3>
+        <div id="info"></div>
+        <div class="row">
+          <h3 id="h-log">Activity Log</h3>
+        </div>
+        <div id="list"></div>
+        <small id="h-team">8 AGENTS · ROLE · MODEL</small>
+        <div id="team"></div>
+      </aside>
+    </article>
+
+    <div id="note"></div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "script-timeline.schema.json",
+  "title": "Creative Writer 9-Column Script Timeline Schema",
+  "description": "Validates script-timeline.json produced by Agent 04 (Creative Writer) enforcing all 9 required script fields and the 7 supported storytelling frameworks (Section VI).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "title",
+    "language",
+    "storytelling_framework",
+    "total_duration_sec",
+    "scenes"
+  ],
+  "definitions": {
+    "scriptScene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene_id",
+        "start_sec",
+        "end_sec",
+        "dialogue",
+        "visual",
+        "character_action",
+        "emotion",
+        "on_screen_text",
+        "transition",
+        "audio_suggestion",
+        "scene_purpose"
+      ],
+      "properties": {
+        "scene_id": { "type": "string", "minLength": 1 },
+        "start_sec": { "type": "number", "minimum": 0 },
+        "end_sec": { "type": "number", "minimum": 0 },
+        "dialogue": { "type": "string" },
+        "visual": { "type": "string", "minLength": 1 },
+        "character_action": { "type": "string" },
+        "emotion": { "type": "string", "minLength": 1 },
+        "on_screen_text": { "type": "string" },
+        "transition": { "type": "string", "minLength": 1 },
+        "audio_suggestion": { "type": "string", "minLength": 1 },
+        "scene_purpose": { "type": "string", "minLength": 1 },
+        "word_count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "minLength": 2, "maxLength": 10 },
+    "storytelling_framework": {
+      "type": "string",
+      "enum": [
+        "HOOK_PROBLEM_SOLUTION_CTA",
+        "AIDA",
+        "PAS",
+        "BEFORE_AFTER_BRIDGE",
+        "CURIOSITY_REVEAL_PAYOFF",
+        "PERSONAL_STORYTELLING",
+        "SETUP_CONFLICT_RESOLUTION"
+      ]
+    },
+    "total_duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+    "estimated_word_count": { "type": "integer", "minimum": 0 },
+    "factual_integrity_checked": { "type": "boolean" },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/scriptScene" }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

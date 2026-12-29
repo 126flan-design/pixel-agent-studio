@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "Antigravity Custom Subagents support only generic model tiers (inherit, pro, flash, flash_lite) in YAML frontmatter rather than concrete vendor model IDs. These presets never call paid APIs or enable overages automatically.",
+  "validTiers": ["inherit", "pro", "flash", "flash_lite"],
+  "defaultPreset": "default",
+  "presets": {
+    "default": {
+      "label": "Default (Balanced)",
+      "description": "Balanced quality and quota usage across the 8 roles using Antigravity model tiers.",
+      "providerPolicy": "inherit-platform",
+      "allowThirdPartyModels": true,
+      "maxParallelAgents": 2,
+      "agents": {
+        "executive-producer": "inherit",
+        "film-director": "pro",
+        "viral-strategist": "pro",
+        "creative-writer": "pro",
+        "visual-director": "flash",
+        "sound-designer": "flash",
+        "video-editor": "pro",
+        "quality-controller": "pro"
+      }
+    },
+    "gemini-only": {
+      "label": "Gemini Only",
+      "description": "Keeps coordination aligned with a Gemini-only main session and avoids third-party model switching; recommended when third-party quotas are exhausted.",
+      "providerPolicy": "gemini-only",
+      "allowThirdPartyModels": false,
+      "maxParallelAgents": 2,
+      "agents": {
+        "executive-producer": "inherit",
+        "film-director": "pro",
+        "viral-strategist": "pro",
+        "creative-writer": "pro",
+        "visual-director": "flash",
+        "sound-designer": "flash",
+        "video-editor": "pro",
+        "quality-controller": "pro"
+      }
+    },
+    "low-quota": {
+      "label": "Low Quota (Sequential)",
+      "description": "Routes all 7 specialists to flash and limits concurrency to 1 active specialist at a time to conserve quota.",
+      "providerPolicy": "inherit-platform",
+      "allowThirdPartyModels": false,
+      "maxParallelAgents": 1,
+      "agents": {
+        "executive-producer": "inherit",
+        "film-director": "flash",
+        "viral-strategist": "flash",
+        "creative-writer": "flash",
+        "visual-director": "flash",
+        "sound-designer": "flash",
+        "video-editor": "flash",
+        "quality-controller": "flash"
+      }
+    },
+    "high-quality": {
+      "label": "High Quality",
+      "description": "Assigns pro tier to all 7 specialist roles for maximum reasoning and creative polish (consumes higher quota).",
+      "providerPolicy": "inherit-platform",
+      "allowThirdPartyModels": true,
+      "maxParallelAgents": 2,
+      "agents": {
+        "executive-producer": "inherit",
+        "film-director": "pro",
+        "viral-strategist": "pro",
+        "creative-writer": "pro",
+        "visual-director": "pro",
+        "sound-designer": "pro",
+        "video-editor": "pro",
+        "quality-controller": "pro"
+      }
+    },
+    "custom": {
+      "label": "Custom",
+      "description": "Starting template for user-defined per-agent tier overrides via: node studio/tools/model-config.mjs apply --preset custom --set creative-writer=pro --set visual-director=flash",
+      "providerPolicy": "user-defined",
+      "allowThirdPartyModels": true,
+      "maxParallelAgents": 2,
+      "agents": {
+        "executive-producer": "inherit",
+        "film-director": "inherit",
+        "viral-strategist": "inherit",
+        "creative-writer": "inherit",
+        "visual-director": "inherit",
+        "sound-designer": "inherit",
+        "video-editor": "inherit",
+        "quality-controller": "inherit"
+      }
+    }
+  }
+}

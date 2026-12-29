@@ -1,0 +1,352 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "quality-score.schema.json",
+  "title": "Quality Controller 100-Point Rubric Schema",
+  "description": "Validates quality-score.json produced by Agent 08 (Quality Controller): 10 exact criteria summing to 100, method tagging, non-empty rationale, 4 threshold bands, 9 blocking defects, and Draft-07 zero-tolerance veto rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "review_id",
+    "reviewer",
+    "target_artifact",
+    "reviewed_at",
+    "criteria",
+    "total_score",
+    "threshold_band",
+    "blocking_defects",
+    "verdict"
+  ],
+  "definitions": {
+    "methodEnum": {
+      "type": "string",
+      "enum": ["technical", "subjective", "hybrid"]
+    },
+    "blockingDefectEnum": {
+      "type": "string",
+      "enum": [
+        "WRONG_BRAND_INFO",
+        "WRONG_PROMO_OR_FACT",
+        "PII_LEAK",
+        "MISSING_MANDATORY_ASSET",
+        "CORRUPTED_AUDIO",
+        "UNPLAYABLE_VIDEO",
+        "SEVERE_SUBTITLE_ERROR",
+        "UNAUTHORIZED_ASSET",
+        "WRONG_OUTPUT_FORMAT"
+      ]
+    },
+    "criterionHook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "max_score", "score", "method", "rationale"],
+      "properties": {
+        "id": { "const": "hook_first_3s" },
+        "max_score": { "const": 15 },
+        "score": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "method": { "$ref": "#/definitions/methodEnum" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "criterionStorytelling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "max_score", "score", "method", "rationale"],
+      "properties": {
+        "id": { "const": "storytelling_content" },
+        "max_score": { "const": 15 },
+        "score": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "method": { "$ref": "#/definitions/methodEnum" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "criterionRetention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "max_score", "score", "method", "rationale"],
+      "properties": {
+        "id": { "const": "retention_potential" },
+        "max_score": { "const": 15 },
+        "score": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "method": { "$ref": "#/definitions/methodEnum" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "criterionVisual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "max_score", "score", "method", "rationale"],
+      "properties": {
+        "id": { "const": "visual_quality" },
+        "max_score": { "const": 10 },
+        "score": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "method": { "$ref": "#/definitions/methodEnum" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "criterionAudio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "max_score", "score", "method", "rationale"],
+      "properties": {
+        "id": { "const": "audio_quality" },
+        "max_score": { "const": 10 },
+        "score": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "method": { "$ref": "#/definitions/methodEnum" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "criterionPacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "max_score", "score", "method", "rationale"],
+      "properties": {
+        "id": { "const": "pacing_transitions" },
+        "max_score": { "const": 10 },
+        "score": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "method": { "$ref": "#/definitions/methodEnum" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "criterionMotionTypography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "max_score", "score", "method", "rationale"],
+      "properties": {
+        "id": { "const": "motion_typography" },
+        "max_score": { "const": 5 },
+        "score": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "method": { "$ref": "#/definitions/methodEnum" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "criterionSubtitles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "max_score", "score", "method", "rationale"],
+      "properties": {
+        "id": { "const": "subtitles_spelling" },
+        "max_score": { "const": 5 },
+        "score": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "method": { "$ref": "#/definitions/methodEnum" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "criterionBrand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "max_score", "score", "method", "rationale"],
+      "properties": {
+        "id": { "const": "brand_brief_compliance" },
+        "max_score": { "const": 10 },
+        "score": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "method": { "$ref": "#/definitions/methodEnum" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "criterionCta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "max_score", "score", "method", "rationale"],
+      "properties": {
+        "id": { "const": "cta" },
+        "max_score": { "const": 5 },
+        "score": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "method": { "$ref": "#/definitions/methodEnum" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "review_id": { "type": "string", "minLength": 1 },
+    "revision_loop": { "type": "integer", "minimum": 0 },
+    "reviewer": { "type": "string", "const": "quality-controller" },
+    "target_artifact": { "type": "string", "minLength": 1 },
+    "reviewed_at": { "type": "string", "format": "date-time" },
+    "inspection_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "frames_visually_inspected": { "type": "boolean" },
+        "audio_stream_verified": { "type": "boolean" },
+        "ffprobe_verified": { "type": "boolean" },
+        "synthetic_test_data_used": { "type": "boolean", "const": false }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/definitions/criterionHook" },
+          { "$ref": "#/definitions/criterionStorytelling" },
+          { "$ref": "#/definitions/criterionRetention" },
+          { "$ref": "#/definitions/criterionVisual" },
+          { "$ref": "#/definitions/criterionAudio" },
+          { "$ref": "#/definitions/criterionPacing" },
+          { "$ref": "#/definitions/criterionMotionTypography" },
+          { "$ref": "#/definitions/criterionSubtitles" },
+          { "$ref": "#/definitions/criterionBrand" },
+          { "$ref": "#/definitions/criterionCta" }
+        ]
+      },
+      "allOf": [
+        { "contains": { "type": "object", "required": ["id"], "properties": { "id": { "const": "hook_first_3s" } } } },
+        { "contains": { "type": "object", "required": ["id"], "properties": { "id": { "const": "storytelling_content" } } } },
+        { "contains": { "type": "object", "required": ["id"], "properties": { "id": { "const": "retention_potential" } } } },
+        { "contains": { "type": "object", "required": ["id"], "properties": { "id": { "const": "visual_quality" } } } },
+        { "contains": { "type": "object", "required": ["id"], "properties": { "id": { "const": "audio_quality" } } } },
+        { "contains": { "type": "object", "required": ["id"], "properties": { "id": { "const": "pacing_transitions" } } } },
+        { "contains": { "type": "object", "required": ["id"], "properties": { "id": { "const": "motion_typography" } } } },
+        { "contains": { "type": "object", "required": ["id"], "properties": { "id": { "const": "subtitles_spelling" } } } },
+        { "contains": { "type": "object", "required": ["id"], "properties": { "id": { "const": "brand_brief_compliance" } } } },
+        { "contains": { "type": "object", "required": ["id"], "properties": { "id": { "const": "cta" } } } }
+      ]
+    },
+    "total_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "threshold_band": {
+      "type": "string",
+      "enum": [
+        "MAJOR_REVISION",
+        "REVISION_REQUIRED",
+        "NEARLY_READY",
+        "ELIGIBLE_FOR_USER_APPROVAL"
+      ]
+    },
+    "blocking_defects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/blockingDefectEnum" }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["PASS", "CONDITIONAL_OPTIMIZE", "FAIL"]
+    },
+    "summary": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "blocking_defects": { "minItems": 1 }
+        },
+        "required": ["blocking_defects"]
+      },
+      "then": {
+        "properties": {
+          "verdict": { "const": "FAIL" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "total_score": { "maximum": 89 }
+        },
+        "required": ["total_score"]
+      },
+      "then": {
+        "properties": {
+          "verdict": { "const": "FAIL" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "total_score": { "maximum": 79 }
+        },
+        "required": ["total_score"]
+      },
+      "then": {
+        "properties": {
+          "threshold_band": { "const": "MAJOR_REVISION" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "total_score": { "minimum": 80, "maximum": 89 }
+        },
+        "required": ["total_score"]
+      },
+      "then": {
+        "properties": {
+          "threshold_band": { "const": "REVISION_REQUIRED" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "total_score": { "minimum": 90, "maximum": 94 }
+        },
+        "required": ["total_score"]
+      },
+      "then": {
+        "properties": {
+          "threshold_band": { "const": "NEARLY_READY" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "total_score": { "minimum": 95, "maximum": 100 }
+        },
+        "required": ["total_score"]
+      },
+      "then": {
+        "properties": {
+          "threshold_band": { "const": "ELIGIBLE_FOR_USER_APPROVAL" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": { "const": "PASS" }
+        },
+        "required": ["verdict"]
+      },
+      "then": {
+        "properties": {
+          "total_score": { "minimum": 95 },
+          "blocking_defects": { "maxItems": 0 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": { "const": "CONDITIONAL_OPTIMIZE" }
+        },
+        "required": ["verdict"]
+      },
+      "then": {
+        "properties": {
+          "total_score": { "minimum": 90, "maximum": 94 },
+          "blocking_defects": { "maxItems": 0 }
+        }
+      }
+    }
+  ]
+}

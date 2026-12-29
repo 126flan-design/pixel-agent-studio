@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "1.0.0",
+  "generated_at": "2026-12-29T00:00:00Z",
+  "note": "Users may add SHA256 hashes of original client/raw assets they want validate-studio.mjs --check-baselines to protect against accidental overwrite.",
+  "files": {}
+}

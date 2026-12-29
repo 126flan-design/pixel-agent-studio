@@ -1,0 +1,33 @@
+{
+  "name": "Studio 08 Pastel Palette",
+  "canvas": { "logicalWidth": 480, "logicalHeight": 310, "scale": 4, "renderWidth": 1920, "renderHeight": 1240 },
+  "room": {
+    "ink": "#37304D",
+    "snow": "#FFFAF0",
+    "floorBase": "#F1C99F",
+    "floorLine": "#DEB08D",
+    "wallMain": "#D9C8EE",
+    "wallTrim": "#B5A1DA",
+    "rugOuter": "#AF9ADC",
+    "rugInner": "#E6D9F7",
+    "goldFolder": "#FFBF49",
+    "accentViolet": "#7754EA"
+  },
+  "agents": [
+    { "index": 0, "id": "executive-producer", "color": "#8664ED", "hair": "#473453" },
+    { "index": 1, "id": "viral-strategist", "color": "#E76481", "hair": "#AB5043" },
+    { "index": 2, "id": "creative-writer", "color": "#329D87", "hair": "#4D3343" },
+    { "index": 3, "id": "film-director", "color": "#E78844", "hair": "#343146" },
+    { "index": 4, "id": "visual-director", "color": "#549FE1", "hair": "#624538" },
+    { "index": 5, "id": "sound-designer", "color": "#D3569D", "hair": "#382E45" },
+    { "index": 6, "id": "video-editor", "color": "#4173BA", "hair": "#2C384B" },
+    { "index": 7, "id": "quality-controller", "color": "#79AE42", "hair": "#943E4B" }
+  ],
+  "statusDots": {
+    "working": "#54DC90",
+    "sent": "#FFBF49",
+    "errorOrBlocked": "#FB5757",
+    "done": "#5BAFFF",
+    "idleOrOffline": "#C4C2CF"
+  }
+}

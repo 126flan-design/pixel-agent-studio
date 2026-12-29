@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "revision-requests.schema.json",
+  "title": "Quality Controller Revision Requests Schema",
+  "description": "Validates revision-requests.json produced by Agent 08 (Quality Controller) enforcing all 9 required issue keys per Section X & Interface Contract §1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "review_id",
+    "revision_loop",
+    "reviewer",
+    "target_artifact",
+    "created_at",
+    "issues"
+  ],
+  "definitions": {
+    "agentId": {
+      "type": "string",
+      "enum": [
+        "executive-producer",
+        "film-director",
+        "viral-strategist",
+        "creative-writer",
+        "visual-director",
+        "sound-designer",
+        "video-editor",
+        "quality-controller"
+      ]
+    },
+    "nullableTimestamp": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^(\\d{2}:)?\\d{2}:\\d{2}(\\.\\d{1,3})?$|^\\d+(\\.\\d+)?s?$"
+        },
+        { "type": "null" }
+      ]
+    },
+    "blockingDefectOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "WRONG_BRAND_INFO",
+            "WRONG_PROMO_OR_FACT",
+            "PII_LEAK",
+            "MISSING_MANDATORY_ASSET",
+            "CORRUPTED_AUDIO",
+            "UNPLAYABLE_VIDEO",
+            "SEVERE_SUBTITLE_ERROR",
+            "UNAUTHORIZED_ASSET",
+            "WRONG_OUTPUT_FORMAT"
+          ]
+        },
+        { "type": "null" }
+      ]
+    },
+    "revisionIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issue_id",
+        "severity",
+        "timestamp_start",
+        "timestamp_end",
+        "description",
+        "evidence",
+        "responsible_agent",
+        "fix_instructions",
+        "verification_condition"
+      ],
+      "properties": {
+        "issue_id": { "type": "string", "minLength": 1 },
+        "severity": { "type": "string", "enum": ["BLOCKING", "MAJOR", "MINOR"] },
+        "timestamp_start": { "$ref": "#/definitions/nullableTimestamp" },
+        "timestamp_end": { "$ref": "#/definitions/nullableTimestamp" },
+        "description": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "string", "minLength": 1 },
+        "responsible_agent": { "$ref": "#/definitions/agentId" },
+        "fix_instructions": { "type": "string", "minLength": 1 },
+        "verification_condition": { "type": "string", "minLength": 1 },
+        "blocking_defect_code": { "$ref": "#/definitions/blockingDefectOrNull" },
+        "affected_files": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "FIXED", "VERIFIED", "ESCALATED"]
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "review_id": { "type": "string", "minLength": 1 },
+    "revision_loop": { "type": "integer", "minimum": 1 },
+    "max_auto_loops": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "reviewer": { "type": "string", "const": "quality-controller" },
+    "target_artifact": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "summary": { "type": "string" },
+    "issues": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/revisionIssue" }
+    }
+  }
+}

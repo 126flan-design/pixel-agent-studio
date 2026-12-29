@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "audio-quality-report.schema.json",
+  "title": "Sound Designer Audio Quality Report Schema",
+  "description": "Validates audio-quality-report.json produced by studio/tools/audio-pipeline.py and Agent 06 (Sound Designer) supporting honest NOT_TESTED/NO_AUDIO_INPUT status alongside LUFS/dBTP/clipping checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "status",
+    "analyzed_at",
+    "source_audio",
+    "targets",
+    "measurements",
+    "checks"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "NOT_TESTED", "NO_AUDIO_INPUT"]
+    },
+    "analyzed_at": { "type": "string", "format": "date-time" },
+    "source_audio": { "type": ["string", "null"] },
+    "cleaned_audio_path": { "type": ["string", "null"] },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lufs_min", "lufs_max", "true_peak_max_dbtp"],
+      "properties": {
+        "lufs_min": { "type": "number" },
+        "lufs_max": { "type": "number" },
+        "true_peak_max_dbtp": { "type": "number" }
+      }
+    },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "duration_sec": { "type": ["number", "null"], "minimum": 0 },
+        "sample_rate_hz": { "type": ["integer", "null"], "minimum": 1 },
+        "channels": { "type": ["integer", "null"], "minimum": 1 },
+        "integrated_lufs": { "type": ["number", "null"] },
+        "true_peak_dbtp": { "type": ["number", "null"] },
+        "loudness_range_lu": { "type": ["number", "null"], "minimum": 0 },
+        "mean_volume_db": { "type": ["number", "null"] },
+        "max_volume_db": { "type": ["number", "null"] },
+        "clipping_samples": { "type": ["integer", "null"], "minimum": 0 },
+        "silence_intervals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["start_sec", "end_sec", "duration_sec"],
+            "properties": {
+              "start_sec": { "type": "number", "minimum": 0 },
+              "end_sec": { "type": "number", "minimum": 0 },
+              "duration_sec": { "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["loudness_in_range", "true_peak_safe", "clipping_free", "paid_api_used"],
+      "properties": {
+        "loudness_in_range": { "type": ["boolean", "null"] },
+        "true_peak_safe": { "type": ["boolean", "null"] },
+        "clipping_free": { "type": ["boolean", "null"] },
+        "click_free_cuts": { "type": ["boolean", "null"] },
+        "paid_api_used": { "type": "boolean", "const": false }
+      }
+    },
+    "whisper_readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "binary_exists": { "type": "boolean" },
+        "model_exists": { "type": "boolean" },
+        "multilingual": { "type": "boolean" },
+        "vietnamese_voiceover_tested": { "type": "boolean" }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "notes": { "type": "string" }
+  }
+}

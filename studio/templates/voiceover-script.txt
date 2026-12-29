@@ -1,0 +1,27 @@
+# VOICEOVER SCRIPT (TIẾNG VIỆT — HỖ TRỢ GIỌNG ĐỌC TỰ NHIÊN / user-voice VO)
+# Project ID: {{project_id}}
+# Thời lượng mục tiêu: {{target_duration_sec}} giây | Nhịp đọc đề xuất: ~2.6–3.0 từ/giây
+# Quy ước ký hiệu đọc (không đọc thành tiếng các thẻ trong ngoặc vuông):
+#   [pause 0.3s]  = Nghỉ nhịp ngắn lấy hơi / chờ chuyển hình
+#   [pause 0.6s]  = Ngắt đoạn chuyển cảnh rõ ràng
+#   [emphasis]    = Nhấn nhẹ từ khóa trọng tâm, giọng sáng và tự nhiên
+#   [warm]        = Tông giọng ấm áp, gần gũi như trò chuyện với bạn bè
+#   [breath]      = Hít thở tự nhiên giữa câu dài
+# Lưu ý xử lý âm thanh: Sau khi thu âm (hoặc nhận file giọng đọc người dùng do người dùng cung cấp),
+# đặt file vào projects/{{project_id}}/input/voiceover/ để Sound Designer chạy whisper.cpp CPU
+# đa ngôn ngữ (ggml-small.bin, --lang vi). Tuyệt đối không dùng API trả phí hay nhân bản giọng trái phép.
+
+[00:00 - 00:03 | SCENE 1: HOOK]
+[warm] {{vo_scene_1_line_1}} [emphasis] {{vo_scene_1_keyword}}? [pause 0.3s]
+
+[00:03 - 00:07 | SCENE 2: BỐI CẢNH / VẤN ĐỀ]
+{{vo_scene_2_line_1}} [breath] {{vo_scene_2_line_2}}. [pause 0.4s]
+
+[00:07 - 00:11 | SCENE 3: GIẢI PHÁP / CÂU CHUYỆN THẬT]
+[warm] {{vo_scene_3_line_1}} [emphasis] {{vo_scene_3_keyword}}, {{vo_scene_3_line_2}}. [pause 0.4s]
+
+[00:11 - 00:15 | SCENE 4: ĐỌNG LẠI & CTA]
+[warm] {{vo_scene_4_cta_line}}. [pause 0.3s]
+
+# END OF VOICEOVER SCRIPT
+# Tổng số từ ước tính: {{word_count}} từ | Thời lượng dự kiến: {{estimated_duration_sec}}s

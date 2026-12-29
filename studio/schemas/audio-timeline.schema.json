@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "audio-timeline.schema.json",
+  "title": "Sound Designer Audio Timeline Schema",
+  "description": "Validates audio-timeline.json specifying voiceover cues, BGM tracks with ducking intervals, SFX hits, and beat synchronization markers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "fps",
+    "total_duration_sec",
+    "tracks",
+    "ducking_intervals"
+  ],
+  "definitions": {
+    "audioClip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clip_id", "source_path", "start_sec", "end_sec", "volume"],
+      "properties": {
+        "clip_id": { "type": "string", "minLength": 1 },
+        "source_path": { "type": "string", "minLength": 1 },
+        "start_sec": { "type": "number", "minimum": 0 },
+        "end_sec": { "type": "number", "minimum": 0 },
+        "source_in_sec": { "type": "number", "minimum": 0 },
+        "source_out_sec": { "type": "number", "minimum": 0 },
+        "volume": { "type": "number", "minimum": 0, "maximum": 2 },
+        "fade_in_sec": { "type": "number", "minimum": 0 },
+        "fade_out_sec": { "type": "number", "minimum": 0 },
+        "usage_rights": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "audioTrack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["track_id", "type", "clips"],
+      "properties": {
+        "track_id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "enum": ["voiceover", "bgm", "sfx", "ambience"] },
+        "muted": { "type": "boolean" },
+        "clips": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/audioClip" }
+        }
+      }
+    },
+    "duckingInterval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_sec", "end_sec", "target_track_id", "ducked_volume"],
+      "properties": {
+        "start_sec": { "type": "number", "minimum": 0 },
+        "end_sec": { "type": "number", "minimum": 0 },
+        "target_track_id": { "type": "string", "minLength": 1 },
+        "base_volume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ducked_volume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ramp_frames": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "fps": { "type": "number", "exclusiveMinimum": 0 },
+    "total_duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+    "beat_markers_sec": {
+      "type": "array",
+      "items": { "type": "number", "minimum": 0 }
+    },
+    "tracks": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/audioTrack" }
+    },
+    "ducking_intervals": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/duckingInterval" }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

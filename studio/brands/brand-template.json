@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "brand_id": "brand-template",
+  "brand_name": "Template Hồ Sơ Thương Hiệu Mới (Sao chép và tùy chỉnh theo brief)",
+  "profile_type": "template",
+  "owner": "TBD — Tên thương hiệu hoặc chủ kênh",
+  "language": "vi",
+  "platform": "TikTok",
+  "description": "Mẫu chuẩn để khởi tạo hồ sơ thương hiệu hoặc chiến dịch mới trong studio/brands/<brand-slug>.json. Sao chép file này, đổi brand_id thành slug chữ thường nối bằng dấu gạch ngang, đổi profile_type thành 'campaign-brand' hoặc 'creator-channel', và điền thông tin đã xác minh từ brief.",
+  "target_audience": {
+    "primary": "TBD — Nhóm khán giả mục tiêu chính (độ tuổi, bối cảnh, nhu cầu)",
+    "demographics": [
+      "TBD — Đặc điểm nhân khẩu học 1",
+      "TBD — Đặc điểm nhân khẩu học 2"
+    ],
+    "platform": "TikTok (9:16 dọc, 1080x1920, 30fps)",
+    "pain_points": [
+      "TBD — Vấn đề hoặc rào cản thực tế của khán giả"
+    ]
+  },
+  "visual_identity": {
+    "palette": [
+      {
+        "name": "Primary Brand Color",
+        "role": "primary",
+        "value": "#1E1B18",
+        "usage": "Màu nhận diện chính theo brand guideline chính thức"
+      },
+      {
+        "name": "Secondary Brand Color",
+        "role": "secondary",
+        "value": "#4A5568",
+        "usage": "Màu bổ trợ tạo chiều sâu và phân cấp thị giác"
+      },
+      {
+        "name": "Accent Color",
+        "role": "accent",
+        "value": "#D97706",
+        "usage": "Điểm nhấn cho từ khóa quan trọng hoặc CTA"
+      },
+      {
+        "name": "Background Light",
+        "role": "background",
+        "value": "#FFFFFF",
+        "usage": "Nền sáng sạch đảm bảo độ tương phản khi xem trên điện thoại"
+      }
+    ],
+    "typography": {
+      "title_font": "Be Vietnam Pro",
+      "body_font": "Montserrat",
+      "vietnamese_required": true,
+      "max_caption_lines": 2
+    },
+    "logo_rules": {
+      "allow_modification": false,
+      "official_asset_required": true,
+      "notes": "Không tự sửa hoặc bóp méo logo chính thức; chỉ dùng file logo hợp lệ đặt trong projects/<project-id>/input/brand-assets/."
+    }
+  },
+  "voice_and_style": {
+    "tone_keywords": [
+      "Tự nhiên",
+      "Rõ ràng",
+      "Chân thật"
+    ],
+    "preferred_storytelling": [
+      "Hook – Problem – Solution – CTA",
+      "Personal Storytelling"
+    ],
+    "voiceover_preference": "Giọng đọc tiếng Việt tự nhiên do người dùng cung cấp; xử lý cục bộ bằng whisper.cpp CPU, không gọi API trả phí.",
+    "editing_pace": "Nhịp dựng hiện đại phù hợp ngắn hạn TikTok, chuyển động có mục đích, không lạm dụng hiệu ứng.",
+    "avoid_patterns": [
+      "Thông tin ưu đãi, số liệu hoặc cam kết chưa được xác minh trong brief",
+      "Nội dung quảng cáo máy móc hoặc slide PowerPoint tĩnh",
+      "Phụ đề quá 2 dòng hoặc tràn ra ngoài vùng an toàn TikTok"
+    ]
+  },
+  "campaign_rules": {
+    "mandatory_rules": [
+      "Tuân thủ đầy đủ thông tin, thông điệp và bảng màu đã xác nhận trong brief chính thức của chiến dịch.",
+      "Đảm bảo toàn bộ văn bản tiếng Việt đầy đủ dấu, không cắt dấu và nằm trong vùng an toàn TikTok."
+    ],
+    "prohibitions": [
+      "Không tự tạo thông tin khuyến mãi, giá bán hoặc số liệu chưa có trong brief.",
+      "Không tự chỉnh sửa logo chính thức hoặc dùng tài nguyên không rõ bản quyền.",
+      "Không nhắc thương hiệu đối thủ khi brief có điều khoản loại trừ."
+    ],
+    "scope_note": "Chỉ áp dụng cho các dự án khớp đúng brand_id của chiến dịch này; không ghi đè hồ sơ kênh mặc định hoặc các thương hiệu khác."
+  },
+  "isolation_policy": {
+    "apply_only_when_brief_matches": true,
+    "do_not_leak_to_global_preferences": true,
+    "notes": "Mọi quy tắc và feedback của thương hiệu mới phải giữ tách biệt hoàn toàn theo brand_id, tuyệt đối không rò rỉ sang global preferences."
+  },
+  "updated_at": "2026-12-27T04:05:00Z"
+}

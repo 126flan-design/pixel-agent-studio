@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "checkpoint.schema.json",
+  "title": "Project State Checkpoint Schema",
+  "description": "Validates projects/<id>/timeline/checkpoint.json for quota recovery, pre-render/pre-whisper saves, and session resumption (Section XIII rule 12 & Section XVII).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "checkpoint_id",
+    "project_id",
+    "created_at",
+    "phase",
+    "step",
+    "reason",
+    "completed_artifacts",
+    "pending_tasks",
+    "local_runnable_tasks",
+    "resume_instructions"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "checkpoint_id": { "type": "string", "minLength": 1 },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "phase": { "type": "integer", "minimum": 0, "maximum": 9 },
+    "step": { "type": "string", "minLength": 1 },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "INITIAL_SETUP",
+        "PRE_RENDER",
+        "PRE_WHISPER",
+        "PHASE_COMPLETE",
+        "QUOTA_PAUSE",
+        "MANUAL",
+        "ERROR_RECOVERY"
+      ]
+    },
+    "completed_artifacts": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "pending_tasks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "local_runnable_tasks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "quota_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["is_quota_paused"],
+      "properties": {
+        "is_quota_paused": { "type": "boolean" },
+        "affected_tier": { "type": ["string", "null"] },
+        "http_status": { "type": ["integer", "null"] },
+        "message": { "type": ["string", "null"] }
+      }
+    },
+    "task_board_snapshot_path": { "type": ["string", "null"] },
+    "resume_instructions": { "type": "string", "minLength": 1 },
+    "notes": { "type": "string" }
+  }
+}

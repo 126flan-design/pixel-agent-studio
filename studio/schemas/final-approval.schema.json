@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "final-approval.schema.json",
+  "title": "Quality Controller Final Acceptance Approval Schema",
+  "description": "Validates final-approval.json produced by Agent 08 (Quality Controller) & studio/tools/qa-scorer.mjs enforcing independent sign-off and zero-tolerance blocking defect veto.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "approval_id",
+    "reviewer",
+    "decided_at",
+    "target_artifact",
+    "total_score",
+    "threshold_band",
+    "blocking_defects",
+    "verdict",
+    "approved_for_user_review",
+    "evidence_paths",
+    "unresolved_issues"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "approval_id": { "type": "string", "minLength": 1 },
+    "reviewer": { "type": "string", "const": "quality-controller" },
+    "decided_at": { "type": "string", "format": "date-time" },
+    "target_artifact": { "type": "string", "minLength": 1 },
+    "revision_loops_completed": { "type": "integer", "minimum": 0 },
+    "total_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "threshold_band": {
+      "type": "string",
+      "enum": [
+        "MAJOR_REVISION",
+        "REVISION_REQUIRED",
+        "NEARLY_READY",
+        "ELIGIBLE_FOR_USER_APPROVAL"
+      ]
+    },
+    "blocking_defects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "WRONG_BRAND_INFO",
+          "WRONG_PROMO_OR_FACT",
+          "PII_LEAK",
+          "MISSING_MANDATORY_ASSET",
+          "CORRUPTED_AUDIO",
+          "UNPLAYABLE_VIDEO",
+          "SEVERE_SUBTITLE_ERROR",
+          "UNAUTHORIZED_ASSET",
+          "WRONG_OUTPUT_FORMAT"
+        ]
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["PASS", "CONDITIONAL_OPTIMIZE", "FAIL"]
+    },
+    "approved_for_user_review": { "type": "boolean" },
+    "auto_post_to_tiktok": { "type": "boolean", "const": false },
+    "evidence_paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "unresolved_issues": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "summary": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "blocking_defects": { "minItems": 1 }
+        },
+        "required": ["blocking_defects"]
+      },
+      "then": {
+        "properties": {
+          "verdict": { "const": "FAIL" },
+          "approved_for_user_review": { "const": false }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "total_score": { "maximum": 89 }
+        },
+        "required": ["total_score"]
+      },
+      "then": {
+        "properties": {
+          "verdict": { "const": "FAIL" },
+          "approved_for_user_review": { "const": false }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": { "const": "PASS" }
+        },
+        "required": ["verdict"]
+      },
+      "then": {
+        "properties": {
+          "total_score": { "minimum": 95 },
+          "blocking_defects": { "maxItems": 0 },
+          "approved_for_user_review": { "const": true }
+        }
+      }
+    }
+  ]
+}

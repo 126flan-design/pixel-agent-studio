@@ -1,0 +1,274 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "studio-config.schema.json",
+  "title": "Pixel Agent Studio Configuration",
+  "description": "Validates studio/config/studio.config.json against Interface Contract §1 and hardware/resource/security guardrails.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "concurrency",
+    "revisionPolicy",
+    "videoSpec",
+    "audioTargets",
+    "tiktokSafeZone",
+    "quotaPolicy",
+    "protectedPaths"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "studioName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "primaryLanguage": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 10
+    },
+    "concurrency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxParallelAgents", "maxHeavyRenders", "maxWhisperProcesses"],
+      "properties": {
+        "maxParallelAgents": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "maxHeavyRenders": { "type": "integer", "const": 1 },
+        "maxWhisperProcesses": { "type": "integer", "const": 1 }
+      }
+    },
+    "revisionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxAutoLoops"],
+      "properties": {
+        "maxAutoLoops": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "requireUserOverrideBeyondMax": { "type": "boolean" }
+      }
+    },
+    "videoSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aspectRatio",
+        "width",
+        "height",
+        "fps",
+        "codec",
+        "pixelFormat",
+        "audioCodec",
+        "container",
+        "previewScale"
+      ],
+      "properties": {
+        "aspectRatio": { "type": "string", "const": "9:16" },
+        "width": { "type": "integer", "const": 1080 },
+        "height": { "type": "integer", "const": 1920 },
+        "fps": { "type": "integer", "const": 30 },
+        "codec": { "type": "string", "const": "h264" },
+        "pixelFormat": { "type": "string", "const": "yuv420p" },
+        "crf": { "type": "integer", "minimum": 0, "maximum": 51 },
+        "audioCodec": { "type": "string", "const": "aac" },
+        "container": { "type": "string", "const": "mp4" },
+        "previewScale": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    },
+    "audioTargets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lufsMin", "lufsMax", "truePeakMaxDbtp"],
+      "properties": {
+        "lufsMin": { "type": "number", "minimum": -24, "maximum": -10 },
+        "lufsMax": { "type": "number", "minimum": -24, "maximum": -10 },
+        "truePeakMaxDbtp": { "type": "number", "maximum": -1.0 },
+        "duckingBaseVolume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "duckingDuckedVolume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "duckingRampFrames": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "tiktokSafeZone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["top", "bottom", "left", "right"],
+      "properties": {
+        "top": { "type": "integer", "minimum": 150 },
+        "bottom": { "type": "integer", "minimum": 380 },
+        "left": { "type": "integer", "minimum": 60 },
+        "right": { "type": "integer", "minimum": 160 },
+        "contentWidth": { "type": "integer", "maximum": 860 },
+        "centerSafeWidth": { "type": "integer", "maximum": 960 }
+      }
+    },
+    "typographyDefaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "titleFont",
+        "bodyFont",
+        "subsets",
+        "titleLineHeightMin",
+        "captionLineHeightMin",
+        "maxCaptionLines",
+        "overflow"
+      ],
+      "properties": {
+        "titleFont": { "type": "string", "minLength": 1 },
+        "titleWeights": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 100, "maximum": 900 }
+        },
+        "bodyFont": { "type": "string", "minLength": 1 },
+        "bodyWeights": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 100, "maximum": 900 }
+        },
+        "subsets": {
+          "type": "array",
+          "contains": { "const": "vietnamese" },
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "titleLineHeightMin": { "type": "number", "minimum": 1.4 },
+        "subtitleLineHeightMin": { "type": "number", "minimum": 1.35 },
+        "captionLineHeightMin": { "type": "number", "minimum": 1.35 },
+        "absoluteLineHeightFloor": { "type": "number", "minimum": 1.25 },
+        "maxCaptionLines": { "type": "integer", "minimum": 1, "maximum": 2 },
+        "safeVerticalPaddingPx": { "type": "number", "minimum": 6 },
+        "overflow": { "type": "string", "const": "visible" },
+        "linuxFallbackFonts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "quotaPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retryOn429",
+        "saveCheckpointBeforeHeavyStep",
+        "autoUpgradePlan",
+        "autoBuyCredits"
+      ],
+      "properties": {
+        "retryOn429": { "type": "boolean", "const": false },
+        "saveCheckpointBeforeHeavyStep": { "type": "boolean", "const": true },
+        "autoUpgradePlan": { "type": "boolean", "const": false },
+        "autoBuyCredits": { "type": "boolean", "const": false }
+      }
+    },
+    "qualityGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxScore", "approvalMin", "zeroToleranceBlockingDefects"],
+      "properties": {
+        "maxScore": { "type": "integer", "const": 100 },
+        "majorRevisionMax": { "type": "integer", "const": 79 },
+        "revisionRequiredMin": { "type": "integer", "const": 80 },
+        "revisionRequiredMax": { "type": "integer", "const": 89 },
+        "nearlyReadyMin": { "type": "integer", "const": 90 },
+        "nearlyReadyMax": { "type": "integer", "const": 94 },
+        "approvalMin": { "type": "integer", "const": 95 },
+        "zeroToleranceBlockingDefects": { "type": "boolean", "const": true }
+      }
+    },
+    "hardwareProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cpuOnly", "gpuAvailable", "cpuCores", "ramGiB"],
+      "properties": {
+        "cpuOnly": { "type": "boolean" },
+        "gpuAvailable": { "type": "boolean" },
+        "webGpuAvailable": { "type": "boolean" },
+        "cpuCores": { "type": "integer", "minimum": 1 },
+        "ramGiB": { "type": "number", "minimum": 1 }
+      }
+    },
+    "runtimeTools": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ffmpegPath", "ffprobePath", "whisperBinaryPath", "whisperModelPath", "whisperMultilingual"],
+      "properties": {
+        "remotionVersion": { "type": "string", "minLength": 1 },
+        "ffmpegPath": { "type": "string", "minLength": 1 },
+        "ffprobePath": { "type": "string", "minLength": 1 },
+        "whisperBinaryPath": { "type": "string", "minLength": 1 },
+        "whisperModelPath": { "type": "string", "minLength": 1 },
+        "whisperVersion": { "type": "string", "minLength": 1 },
+        "whisperModel": { "type": "string", "minLength": 1 },
+        "whisperMultilingual": { "type": "boolean", "const": true },
+        "whisperDefaultLanguage": { "type": "string", "minLength": 2 },
+        "whisperThreads": { "type": "integer", "minimum": 1, "maximum": 16 }
+      }
+    },
+    "cache": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "rootDir", "namespaces"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "rootDir": { "type": "string", "minLength": 1 },
+        "namespaces": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["footage", "transcript", "style"] }
+        },
+        "keyStrategy": { "type": "string", "minLength": 1 }
+      }
+    },
+    "securityPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowSudo",
+        "allowPaidApis",
+        "allowExternalUpload",
+        "allowAutoGitPush",
+        "allowAutoSocialPost",
+        "allowDeleteOriginals",
+        "allowUntrustedInstalls",
+        "separateInputOutput"
+      ],
+      "properties": {
+        "allowSudo": { "type": "boolean", "const": false },
+        "allowPaidApis": { "type": "boolean", "const": false },
+        "allowExternalUpload": { "type": "boolean", "const": false },
+        "allowAutoGitPush": { "type": "boolean", "const": false },
+        "allowAutoSocialPost": { "type": "boolean", "const": false },
+        "allowDeleteOriginals": { "type": "boolean", "const": false },
+        "allowUntrustedInstalls": { "type": "boolean", "const": false },
+        "separateInputOutput": { "type": "boolean", "const": true }
+      }
+    },
+    "antigravityCaps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agentsMdHardCapBytes": { "type": "integer", "maximum": 24000 },
+        "agentsMdTargetMaxBytes": { "type": "integer", "maximum": 24000 },
+        "skillMdHardCapBytes": { "type": "integer", "maximum": 24000 },
+        "skillMdTargetMaxBytes": { "type": "integer", "maximum": 24000 },
+        "metadataTokenHardCap": { "type": "integer", "maximum": 20000 },
+        "metadataTokenTargetMax": { "type": "integer", "maximum": 20000 }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "protectedPaths": {
+      "type": "array",
+      "minItems": 8,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

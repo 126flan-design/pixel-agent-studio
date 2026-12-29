@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "example-basic-01",
+  "updated_at": "2026-12-29T00:00:00Z",
+  "tasks": [
+    {
+      "task_id": "T01",
+      "project_id": "example-basic-01",
+      "assigned_to": "creative-writer",
+      "status": "READY",
+      "priority": "HIGH",
+      "dependencies": [],
+      "input_files": [
+        "brief/production-brief.md"
+      ],
+      "output_files": [
+        "scripts/script-final.md"
+      ],
+      "acceptance_criteria": [
+        "9-column script",
+        "Accurate Vietnamese/English spelling",
+        "15s pacing"
+      ],
+      "revision_count": 0,
+      "blockers": [],
+      "evidence": [],
+      "next_agent": "film-director"
+    },
+    {
+      "task_id": "T02",
+      "project_id": "example-basic-01",
+      "assigned_to": "film-director",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "T01"
+      ],
+      "input_files": [
+        "scripts/script-final.md"
+      ],
+      "output_files": [
+        "storyboard/storyboard.json"
+      ],
+      "acceptance_criteria": [
+        "3+ shots",
+        "Safe zone compliant"
+      ],
+      "revision_count": 0,
+      "blockers": [],
+      "evidence": [],
+      "next_agent": "video-editor"
+    }
+  ]
+}

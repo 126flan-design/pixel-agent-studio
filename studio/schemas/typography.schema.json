@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "typography.schema.json",
+  "title": "Visual Director Vietnamese Typography & Safe Zone Schema",
+  "description": "Validates typography.json while enforcing VIDEO_STYLE_GUIDE.md Vietnamese diacritic protection, Linux font portability (no macOS-only fonts), max 2 caption lines, and TikTok safe zones.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "typography_id",
+    "language",
+    "fonts",
+    "vietnamese_safety",
+    "tiktok_safe_zone"
+  ],
+  "definitions": {
+    "fontSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "source", "weights", "subsets", "fallback_stack"],
+      "properties": {
+        "family": { "type": "string", "minLength": 1 },
+        "source": {
+          "type": "string",
+          "enum": ["google-fonts", "local-linux", "bundled"]
+        },
+        "weights": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 100, "maximum": 900 }
+        },
+        "subsets": {
+          "type": "array",
+          "minItems": 1,
+          "contains": { "const": "vietnamese" },
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "fallback_stack": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "typography_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "project_id": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "language": { "type": "string", "minLength": 2, "maxLength": 10 },
+    "fonts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "body"],
+      "properties": {
+        "title": { "$ref": "#/definitions/fontSpec" },
+        "body": { "$ref": "#/definitions/fontSpec" },
+        "captions": { "$ref": "#/definitions/fontSpec" }
+      }
+    },
+    "vietnamese_safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overflow",
+        "title_line_height",
+        "subtitle_line_height",
+        "caption_line_height",
+        "safe_vertical_padding_px",
+        "max_caption_lines",
+        "no_macos_only_fonts"
+      ],
+      "properties": {
+        "overflow": { "type": "string", "const": "visible" },
+        "title_line_height": { "type": "number", "minimum": 1.4 },
+        "subtitle_line_height": { "type": "number", "minimum": 1.35 },
+        "caption_line_height": { "type": "number", "minimum": 1.35 },
+        "safe_vertical_padding_px": { "type": "number", "minimum": 6 },
+        "max_caption_lines": { "type": "integer", "minimum": 1, "maximum": 2 },
+        "max_stroke_width_px": { "type": "number", "minimum": 0, "maximum": 3 },
+        "avoid_all_caps_multiline": { "type": "boolean" },
+        "no_macos_only_fonts": { "type": "boolean", "const": true }
+      }
+    },
+    "tiktok_safe_zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["top_px", "bottom_px", "left_px", "right_px", "protect_faces_and_subject"],
+      "properties": {
+        "top_px": { "type": "integer", "minimum": 150 },
+        "bottom_px": { "type": "integer", "minimum": 380 },
+        "left_px": { "type": "integer", "minimum": 60 },
+        "right_px": { "type": "integer", "minimum": 160 },
+        "content_width_px": { "type": "integer", "maximum": 860 },
+        "center_safe_width_px": { "type": "integer", "maximum": 960 },
+        "protect_faces_and_subject": { "type": "boolean" }
+      }
+    },
+    "scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hero_title_px": { "type": "integer", "minimum": 24 },
+        "section_title_px": { "type": "integer", "minimum": 20 },
+        "subtitle_px": { "type": "integer", "minimum": 16 },
+        "body_px": { "type": "integer", "minimum": 14 },
+        "caption_px": { "type": "integer", "minimum": 24 },
+        "badge_px": { "type": "integer", "minimum": 14 }
+      }
+    }
+  }
+}

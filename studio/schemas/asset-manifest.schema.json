@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "asset-manifest.schema.json",
+  "title": "Visual Director Asset Manifest Schema",
+  "description": "Validates asset-manifest.json produced by Agent 05 (Visual Director) & studio/tools/ingest-footage.py enforcing all 10 required fields per asset (Section VII & Interface Contract §1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "generated_at",
+    "source_dir",
+    "asset_count",
+    "assets"
+  ],
+  "definitions": {
+    "resolutionValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": {
+            "width": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 }
+          }
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d+x\\d+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "usableRangeValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start_sec", "end_sec"],
+          "properties": {
+            "start_sec": { "type": "number", "minimum": 0 },
+            "end_sec": { "type": "number", "minimum": 0 }
+          }
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "assetItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id",
+        "filename",
+        "path",
+        "duration_sec",
+        "resolution",
+        "fps",
+        "content_summary",
+        "quality_rating",
+        "usable_range",
+        "usage_rights"
+      ],
+      "properties": {
+        "asset_id": { "type": "string", "minLength": 1 },
+        "filename": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "duration_sec": { "type": ["number", "null"], "minimum": 0 },
+        "resolution": { "$ref": "#/definitions/resolutionValue" },
+        "fps": { "type": ["number", "null"], "minimum": 0 },
+        "content_summary": { "type": "string", "minLength": 1 },
+        "quality_rating": {
+          "type": "string",
+          "enum": ["EXCELLENT", "GOOD", "ACCEPTABLE", "POOR", "UNUSABLE", "UNRATED"]
+        },
+        "usable_range": { "$ref": "#/definitions/usableRangeValue" },
+        "usage_rights": { "type": "string", "minLength": 1 },
+        "asset_type": {
+          "type": "string",
+          "enum": ["video", "audio", "image", "graphic", "font", "reference"]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "a-roll",
+            "b-roll",
+            "voiceover",
+            "music",
+            "sfx",
+            "logo",
+            "overlay",
+            "reference",
+            "unclassified"
+          ]
+        },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "size_bytes": { "type": "integer", "minimum": 0 },
+        "codec": { "type": ["string", "null"] },
+        "has_audio": { "type": "boolean" },
+        "originals_mutated": { "type": "boolean", "const": false },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "source_dir": { "type": "string", "minLength": 1 },
+    "asset_count": { "type": "integer", "minimum": 0 },
+    "branch_recommendation": {
+      "type": "string",
+      "enum": ["A_FILMING_GUIDE", "B_FOOTAGE_READY", "MOTION_GRAPHICS_ONLY"]
+    },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/assetItem" }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+shot_id,scene,time_range,shot_type,camera_movement,action,dialogue_cue,lighting,takes_recommended,filename_convention
+SHOT-01,Scene 1 - Hook,00:00-00:03,MCU (Medium Close-Up),Subtle push-in,Nhân vật nhìn thẳng ống kính mở đầu tự nhiên bằng hành động gây tò mò,"[Câu hook 3 giây đầu theo script-final.md]",Ánh sáng tự nhiên cửa sổ 45 độ + đèn bàn ấm,3,S01_SHOT01_hook_take01.mp4
+SHOT-02,Scene 2 - Context,00:03-00:07,CU (Close-Up / Insert),Static with subtle handheld drift,Cận cảnh bối cảnh đời thường hoặc thao tác minh họa vấn đề,"[Câu dẫn bối cảnh theo script-final.md]",Ánh sáng mềm đều không ngược sáng,2,S02_SHOT02_context_take01.mp4
+SHOT-03,Scene 3 - Reveal,00:07-00:11,MS (Medium Shot),Smooth pan / match cut,Nhân vật chia sẻ trải nghiệm thật với biểu cảm tích cực,"[Câu cao trào / giải pháp theo script-final.md]",Ánh sáng chính trước mặt độ tương phản dịu,3,S03_SHOT03_reveal_take01.mp4
+SHOT-04,Scene 4 - CTA,00:11-00:15,MCU (Medium Close-Up),Gentle pull-out / hold,Nhân vật mỉm cười kết lời gọn gàng và chừa khoảng trống safe zone cho chữ CTA,"[Câu kết CTA tự nhiên theo script-final.md]",Ánh sáng đồng nhất với Scene 1,2,S04_SHOT04_cta_take01.mp4

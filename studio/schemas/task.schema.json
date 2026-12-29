@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "task.schema.json",
+  "title": "Studio Inter-Agent Task Schema",
+  "description": "Enforces the exact 13 required fields, 8-agent assigned_to enum, 10-value status enum, 4-value priority enum, and revision_count >= 0 from Section XIII & Interface Contract §1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "project_id",
+    "assigned_to",
+    "status",
+    "priority",
+    "dependencies",
+    "input_files",
+    "output_files",
+    "acceptance_criteria",
+    "revision_count",
+    "blockers",
+    "evidence",
+    "next_agent"
+  ],
+  "definitions": {
+    "agentId": {
+      "type": "string",
+      "enum": [
+        "executive-producer",
+        "film-director",
+        "viral-strategist",
+        "creative-writer",
+        "visual-director",
+        "sound-designer",
+        "video-editor",
+        "quality-controller"
+      ]
+    }
+  },
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "assigned_to": { "$ref": "#/definitions/agentId" },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "READY",
+        "RUNNING",
+        "BLOCKED",
+        "IN_REVIEW",
+        "REVISION_REQUIRED",
+        "APPROVED",
+        "COMPLETED",
+        "FAILED",
+        "WAITING_FOR_USER"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+    },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "input_files": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "output_files": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "revision_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "next_agent": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "executive-producer",
+            "film-director",
+            "viral-strategist",
+            "creative-writer",
+            "visual-director",
+            "sound-designer",
+            "video-editor",
+            "quality-controller",
+            "user",
+            ""
+          ]
+        },
+        { "type": "null" }
+      ]
+    },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "phase": { "type": "integer", "minimum": 0, "maximum": 9 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "completed_at": {
+      "oneOf": [
+        { "type": "string", "format": "date-time" },
+        { "type": "null" }
+      ]
+    },
+    "notes": { "type": "string" },
+    "user_override": { "type": "boolean" }
+  }
+}

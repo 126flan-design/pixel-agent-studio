@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "memory_type": "common-mistakes",
+  "updated_at": "2026-12-29T00:00:00Z",
+  "entries": [
+    {
+      "mistake_id": "MST-001",
+      "category": "typography",
+      "severity": "MAJOR",
+      "description": "Putting text inside full-frame scale() animations can push captions past TikTok safe zones.",
+      "prevention_rule": "Keep caption and overlay layers outside scaled camera wrappers with left>=60px and right>=160px.",
+      "responsible_agents": ["video-editor", "quality-controller"],
+      "occurrences": 0,
+      "last_seen_at": null
+    },
+    {
+      "mistake_id": "MST-002",
+      "category": "vietnamese-diacritics",
+      "severity": "MAJOR",
+      "description": "Tight line-height (< 1.25) or overflow: hidden clips stacked Vietnamese accents.",
+      "prevention_rule": "Use Be Vietnam Pro / Montserrat with lineHeight >= 1.35, paddingTop/Bottom >= 10px, and overflow: visible.",
+      "responsible_agents": ["visual-director", "video-editor"],
+      "occurrences": 0,
+      "last_seen_at": null
+    },
+    {
+      "mistake_id": "MST-003",
+      "category": "qa-verification",
+      "severity": "BLOCKING",
+      "description": "Assuming a video passed QA from metadata alone without inspecting extracted frames.",
+      "prevention_rule": "Run technical-video-qa.py and visually inspect qa-contact-sheet.jpg for black frames, typos, and safe-zone overlaps.",
+      "responsible_agents": ["quality-controller"],
+      "occurrences": 0,
+      "last_seen_at": null
+    },
+    {
+      "mistake_id": "MST-004",
+      "category": "brand-isolation",
+      "severity": "MAJOR",
+      "description": "Leaking campaign-specific colors or restrictions into unrelated creator projects.",
+      "prevention_rule": "Always load context with --brand <brand-id> and keep separate profiles in studio/brands/.",
+      "responsible_agents": ["executive-producer", "creative-writer", "visual-director"],
+      "occurrences": 0,
+      "last_seen_at": null
+    },
+    {
+      "mistake_id": "MST-005",
+      "category": "quota-safety",
+      "severity": "MINOR",
+      "description": "Retrying repeatedly on HTTP 429 quota exhaustion wastes tokens and stalls pipelines.",
+      "prevention_rule": "Stop retrying, run task-board.mjs quota-pause, preserve checkpoint.json, and resume later.",
+      "responsible_agents": ["executive-producer"],
+      "occurrences": 0,
+      "last_seen_at": null
+    }
+  ]
+}

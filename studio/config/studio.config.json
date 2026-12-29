@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "studioName": "Pixel Agent Studio",
+  "primaryLanguage": "en",
+  "concurrency": {
+    "maxParallelAgents": 2,
+    "maxHeavyRenders": 1,
+    "maxWhisperProcesses": 1
+  },
+  "revisionPolicy": {
+    "maxAutoLoops": 3,
+    "requireUserOverrideBeyondMax": true
+  },
+  "videoSpec": {
+    "aspectRatio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "crf": 18,
+    "audioCodec": "aac",
+    "container": "mp4",
+    "previewScale": 0.5
+  },
+  "audioTargets": {
+    "lufsMin": -16,
+    "lufsMax": -14,
+    "truePeakMaxDbtp": -1.0,
+    "duckingBaseVolume": 0.35,
+    "duckingDuckedVolume": 0.12,
+    "duckingRampFrames": 8
+  },
+  "tiktokSafeZone": {
+    "top": 150,
+    "bottom": 380,
+    "left": 60,
+    "right": 160,
+    "contentWidth": 860,
+    "centerSafeWidth": 960
+  },
+  "typographyDefaults": {
+    "titleFont": "Be Vietnam Pro",
+    "titleWeights": [600, 700, 800, 900],
+    "bodyFont": "Montserrat",
+    "bodyWeights": [500, 600, 700, 800],
+    "subsets": ["vietnamese", "latin"],
+    "titleLineHeightMin": 1.4,
+    "subtitleLineHeightMin": 1.38,
+    "captionLineHeightMin": 1.35,
+    "absoluteLineHeightFloor": 1.25,
+    "maxCaptionLines": 2,
+    "safeVerticalPaddingPx": 10,
+    "overflow": "visible",
+    "linuxFallbackFonts": ["DejaVu Sans", "Liberation Sans", "sans-serif"]
+  },
+  "quotaPolicy": {
+    "retryOn429": false,
+    "saveCheckpointBeforeHeavyStep": true,
+    "autoUpgradePlan": false,
+    "autoBuyCredits": false
+  },
+  "qualityGates": {
+    "maxScore": 100,
+    "majorRevisionMax": 79,
+    "revisionRequiredMin": 80,
+    "revisionRequiredMax": 89,
+    "nearlyReadyMin": 90,
+    "nearlyReadyMax": 94,
+    "approvalMin": 95,
+    "zeroToleranceBlockingDefects": true
+  },
+  "hardwareProfile": {
+    "cpuOnly": true,
+    "gpuAvailable": false,
+    "webGpuAvailable": false,
+    "cpuCores": 4,
+    "ramGiB": 8
+  },
+  "runtimeTools": {
+    "remotionVersion": "4.0.551",
+    "ffmpegPath": "ffmpeg",
+    "ffprobePath": "ffprobe",
+    "whisperBinaryPath": "whisper.cpp/main",
+    "whisperModelPath": "whisper.cpp/ggml-small.bin",
+    "whisperVersion": "1.5.5",
+    "whisperModel": "small",
+    "whisperMultilingual": true,
+    "whisperDefaultLanguage": "vi",
+    "whisperThreads": 4
+  },
+  "cache": {
+    "enabled": true,
+    "rootDir": "studio/memory/.cache",
+    "namespaces": ["footage", "transcript", "style"],
+    "keyStrategy": "sha256+mtime+size"
+  },
+  "securityPolicy": {
+    "allowSudo": false,
+    "allowPaidApis": false,
+    "allowExternalUpload": false,
+    "allowAutoGitPush": false,
+    "allowAutoSocialPost": false,
+    "allowDeleteOriginals": false,
+    "allowUntrustedInstalls": false,
+    "separateInputOutput": true
+  },
+  "antigravityCaps": {
+    "agentsMdHardCapBytes": 24000,
+    "agentsMdTargetMaxBytes": 16000,
+    "skillMdHardCapBytes": 24000,
+    "skillMdTargetMaxBytes": 16000,
+    "metadataTokenHardCap": 20000,
+    "metadataTokenTargetMax": 4000
+  },
+  "paths": {
+    "agentsDir": ".agents/agents",
+    "skillsDir": ".agents/skills",
+    "skillsManifest": ".agents/skills.json",
+    "legacySkillsDir": "skills",
+    "studioDir": "studio",
+    "schemasDir": "studio/schemas",
+    "templatesDir": "studio/templates",
+    "memoryDir": "studio/memory",
+    "brandsDir": "studio/brands",
+    "workflowsDir": "studio/workflows",
+    "reportsDir": "studio/reports",
+    "projectsDir": "projects",
+    "stylesDir": "styles",
+    "pixelOfficeDir": "pixel-office",
+    "remotionDir": "remotion"
+  },
+  "protectedPaths": [
+    "skills/transcribe-vietnamese",
+    "skills/reverse-engineer-style",
+    "skills/style-driven-production",
+    "VIDEO_STYLE_GUIDE.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "pixel-office/backend/office.py",
+    "studio/config/model-presets.json"
+  ]
+}

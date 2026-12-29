@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "retention-plan.schema.json",
+  "title": "Viral Strategist Retention Plan Schema",
+  "description": "Validates retention-plan.json produced by Agent 03 (Viral Strategist): segment-level drop-off risk analysis, pattern interrupts, curiosity gaps, and CTA design.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "total_duration_sec",
+    "first_3s_strategy",
+    "segments",
+    "pattern_interrupts",
+    "cta"
+  ],
+  "definitions": {
+    "retentionSegment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "segment_id",
+        "start_sec",
+        "end_sec",
+        "purpose",
+        "drop_off_risk",
+        "mitigation"
+      ],
+      "properties": {
+        "segment_id": { "type": "string", "minLength": 1 },
+        "start_sec": { "type": "number", "minimum": 0 },
+        "end_sec": { "type": "number", "minimum": 0 },
+        "purpose": { "type": "string", "minLength": 1 },
+        "drop_off_risk": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "risk_reason": { "type": "string" },
+        "mitigation": { "type": "string", "minLength": 1 },
+        "curiosity_loop_open": { "type": "boolean" },
+        "curiosity_loop_payoff": { "type": "boolean" }
+      }
+    },
+    "patternInterrupt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timestamp_sec", "type", "description"],
+      "properties": {
+        "timestamp_sec": { "type": "number", "minimum": 0 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "visual-cut",
+            "camera-zoom",
+            "motion-graphic",
+            "sfx-hit",
+            "tone-shift",
+            "text-callout",
+            "b-roll-insert",
+            "question-reset"
+          ]
+        },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "total_duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+    "first_3s_strategy": { "type": "string", "minLength": 1 },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/retentionSegment" }
+    },
+    "pattern_interrupts": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/patternInterrupt" }
+    },
+    "cta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_sec", "text", "type"],
+      "properties": {
+        "start_sec": { "type": "number", "minimum": 0 },
+        "text": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": ["comment", "save", "share", "follow", "try-action", "soft-brand-cta"]
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "no_viral_guarantee_disclaimer": { "type": "boolean", "const": true },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

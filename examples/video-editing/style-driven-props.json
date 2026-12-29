@@ -1,0 +1,67 @@
+{
+  "preset": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "targetShotDurationSec": 3.0,
+    "defaultTransition": "fade",
+    "transitionDurationFrames": 12,
+    "cameraDriftIntensity": 0.75,
+    "enableMotionBlur": false,
+    "primaryColor": "#7754EA",
+    "accentColor": "#FFFFFF",
+    "cssColorFilter": "brightness(1.02) contrast(1.04) saturate(1.05)",
+    "titleFont": "Be Vietnam Pro",
+    "captionFont": "Montserrat",
+    "maxCaptionLines": 2,
+    "audioDucking": {
+      "baseVolume": 0.35,
+      "duckedVolume": 0.12,
+      "rampFrames": 8
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationInFrames": 90,
+      "headline": "Hook in 3 Seconds",
+      "subheadline": "Keep viewers watching",
+      "mediaType": "motion-card",
+      "cameraMotion": "zoom-in"
+    },
+    {
+      "id": "tip",
+      "durationInFrames": 90,
+      "headline": "One Clear Takeaway",
+      "subheadline": "Phụ đề tiếng Việt rõ dấu",
+      "mediaType": "motion-card",
+      "cameraMotion": "subtle-drift"
+    }
+  ],
+  "cues": [
+    {
+      "id": "c1",
+      "startMs": 100,
+      "endMs": 2800,
+      "startFrame": 3,
+      "endFrame": 84,
+      "text": "Start every clip with movement",
+      "lines": [
+        "Start every clip",
+        "with movement"
+      ]
+    },
+    {
+      "id": "c2",
+      "startMs": 3000,
+      "endMs": 5500,
+      "startFrame": 90,
+      "endFrame": 165,
+      "text": "Phụ đề tối đa 2 dòng an toàn",
+      "lines": [
+        "Phụ đề tối đa 2 dòng",
+        "trong vùng an toàn"
+      ]
+    }
+  ]
+}

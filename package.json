@@ -1,0 +1,52 @@
+{
+  "name": "pixel-agent-studio",
+  "version": "1.0.0",
+  "description": "An open-source multi-agent video production studio featuring 8 specialized AI agents, reusable skills, automated video editing and a real-time pixel art virtual office.",
+  "author": "Lê Hữu Đức",
+  "license": "MIT",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/126flan-design/pixel-agent-studio.git"
+  },
+  "homepage": "https://github.com/126flan-design/pixel-agent-studio",
+  "bugs": {
+    "url": "https://github.com/126flan-design/pixel-agent-studio/issues"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/motion-blur": "4.0.551",
+    "@remotion/transitions": "4.0.551",
+    "@remotion/zod-types": "4.0.551",
+    "ajv": "^6.15.1",
+    "js-yaml": "^4.3.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.551",
+    "@types/react": "19.3.0",
+    "eslint": "10.15.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio remotion/index.ts",
+    "build": "remotion bundle remotion/index.ts",
+    "lint": "eslint remotion && tsc --noEmit",
+    "office:demo": "python3 pixel-office/backend/office.py serve --mode demo",
+    "office:live": "python3 pixel-office/backend/office.py serve --mode live",
+    "office:test": "python3 -m unittest discover -s pixel-office/tests -v",
+    "studio:validate": "node studio/tools/validate-studio.mjs --json",
+    "studio:test": "node --test studio/tests/studio.test.mjs",
+    "security:scan": "node studio/tools/secret-scan.mjs --json",
+    "models:list": "node studio/tools/model-config.mjs list",
+    "verify": "python3 scripts/verify.py --mode demo"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "task-board.schema.json",
+  "title": "Project Task Board Schema",
+  "description": "Validates projects/<id>/timeline/task-board.json including structured tasks, single-owner file locks, and quota pause state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "updated_at", "active_locks", "tasks"],
+  "definitions": {
+    "agentId": {
+      "type": "string",
+      "enum": [
+        "executive-producer",
+        "film-director",
+        "viral-strategist",
+        "creative-writer",
+        "visual-director",
+        "sound-designer",
+        "video-editor",
+        "quality-controller"
+      ]
+    },
+    "fileLock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file_path", "owner_agent", "task_id", "acquired_at"],
+      "properties": {
+        "file_path": { "type": "string", "minLength": 1 },
+        "owner_agent": { "$ref": "#/definitions/agentId" },
+        "task_id": { "type": "string", "minLength": 1 },
+        "acquired_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "current_phase": { "type": "integer", "minimum": 0, "maximum": 9 },
+    "max_parallel_agents": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "max_auto_revision_loops": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "active_locks": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/fileLock" }
+    },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "task.schema.json" }
+    },
+    "quota_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paused"],
+      "properties": {
+        "paused": { "type": "boolean" },
+        "paused_at": {
+          "oneOf": [
+            { "type": "string", "format": "date-time" },
+            { "type": "null" }
+          ]
+        },
+        "affected_model_tier": { "type": ["string", "null"] },
+        "reason": { "type": ["string", "null"] },
+        "local_runnable_task_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "on-screen-text.schema.json",
+  "title": "On-Screen Text Overlay Schema",
+  "description": "Validates on-screen-text.json produced by Agent 04 (Creative Writer) for headlines, badges, callouts, and CTA overlays respecting TikTok safe zones and Vietnamese diacritics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "language", "items"],
+  "definitions": {
+    "textOverlayItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overlay_id",
+        "scene_id",
+        "start_sec",
+        "end_sec",
+        "role",
+        "text",
+        "position_zone"
+      ],
+      "properties": {
+        "overlay_id": { "type": "string", "minLength": 1 },
+        "scene_id": { "type": "string", "minLength": 1 },
+        "start_sec": { "type": "number", "minimum": 0 },
+        "end_sec": { "type": "number", "minimum": 0 },
+        "role": {
+          "type": "string",
+          "enum": ["hook-headline", "section-title", "callout", "stat-card", "badge", "cta", "footnote"]
+        },
+        "text": { "type": "string", "minLength": 1 },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "highlight_words": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "position_zone": {
+          "type": "string",
+          "enum": ["upper-safe", "center-safe", "lower-safe", "top-badge"]
+        },
+        "animation_hint": { "type": "string" },
+        "safe_zone_checked": { "type": "boolean" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "language": { "type": "string", "minLength": 2, "maxLength": 10 },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/textOverlayItem" }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "memory-records.schema.json",
+  "title": "Long-Term Studio Memory Records Schema",
+  "description": "Validates all 6 JSON long-term memory files under studio/memory/ while enforcing zero simulated data and cross-brand isolation (Section XIV).",
+  "definitions": {
+    "agentId": {
+      "type": "string",
+      "enum": [
+        "executive-producer",
+        "film-director",
+        "viral-strategist",
+        "creative-writer",
+        "visual-director",
+        "sound-designer",
+        "video-editor",
+        "quality-controller"
+      ]
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "approvedStyleEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "style_id",
+        "slug",
+        "name",
+        "brand_scope",
+        "approved_at",
+        "confirmed_by_user",
+        "simulated"
+      ],
+      "properties": {
+        "style_id": { "type": "string", "minLength": 1 },
+        "slug": { "$ref": "#/definitions/slug" },
+        "name": { "type": "string", "minLength": 1 },
+        "brand_scope": { "type": "string", "minLength": 1 },
+        "style_path": { "type": "string" },
+        "source_project": { "type": ["string", "null"] },
+        "approved_at": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "confirmed_by_user": { "type": "boolean" },
+        "simulated": { "type": "boolean", "const": false }
+      }
+    },
+    "rejectedStyleEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "style_id",
+        "slug",
+        "name",
+        "brand_scope",
+        "rejected_at",
+        "reason",
+        "confirmed_by_user",
+        "simulated"
+      ],
+      "properties": {
+        "style_id": { "type": "string", "minLength": 1 },
+        "slug": { "$ref": "#/definitions/slug" },
+        "name": { "type": "string", "minLength": 1 },
+        "brand_scope": { "type": "string", "minLength": 1 },
+        "source_project": { "type": ["string", "null"] },
+        "rejected_at": { "type": "string", "format": "date-time" },
+        "reason": { "type": "string", "minLength": 1 },
+        "confirmed_by_user": { "type": "boolean" },
+        "simulated": { "type": "boolean", "const": false }
+      }
+    },
+    "feedbackEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feedback_id",
+        "timestamp",
+        "project_id",
+        "brand_id",
+        "scope",
+        "category",
+        "summary",
+        "confirmed_by_user",
+        "simulated"
+      ],
+      "properties": {
+        "feedback_id": { "type": "string", "minLength": 1 },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "project_id": { "type": ["string", "null"] },
+        "brand_id": { "type": ["string", "null"] },
+        "scope": { "type": "string", "enum": ["user-global", "brand-only", "project-only"] },
+        "category": {
+          "type": "string",
+          "enum": ["creative", "editing", "visual", "audio", "brand", "workflow", "qa", "other"]
+        },
+        "summary": { "type": "string", "minLength": 1 },
+        "action_taken": { "type": "string" },
+        "confirmed_by_user": { "type": "boolean" },
+        "simulated": { "type": "boolean", "const": false }
+      }
+    },
+    "mistakeEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mistake_id",
+        "category",
+        "severity",
+        "description",
+        "prevention_rule",
+        "responsible_agents",
+        "occurrences"
+      ],
+      "properties": {
+        "mistake_id": { "type": "string", "minLength": 1 },
+        "category": { "type": "string", "minLength": 1 },
+        "severity": { "type": "string", "enum": ["BLOCKING", "MAJOR", "MINOR"] },
+        "description": { "type": "string", "minLength": 1 },
+        "prevention_rule": { "type": "string", "minLength": 1 },
+        "responsible_agents": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/agentId" }
+        },
+        "occurrences": { "type": "integer", "minimum": 0 },
+        "last_seen_at": { "type": ["string", "null"], "format": "date-time" },
+        "brand_scope": { "type": "string", "minLength": 1 }
+      }
+    },
+    "performanceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "project_id",
+        "brand_id",
+        "recorded_at",
+        "data_source",
+        "metrics",
+        "simulated"
+      ],
+      "properties": {
+        "record_id": { "type": "string", "minLength": 1 },
+        "project_id": { "type": "string", "minLength": 1 },
+        "brand_id": { "type": "string", "minLength": 1 },
+        "recorded_at": { "type": "string", "format": "date-time" },
+        "data_source": {
+          "type": "string",
+          "enum": ["user-provided-analytics", "real-platform-export"]
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": { "type": ["number", "string", "null"] }
+        },
+        "notes": { "type": "string" },
+        "simulated": { "type": "boolean", "const": false }
+      }
+    },
+    "projectIndexEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "title",
+        "brand_id",
+        "status",
+        "current_phase",
+        "created_at",
+        "updated_at",
+        "path"
+      ],
+      "properties": {
+        "project_id": { "$ref": "#/definitions/slug" },
+        "title": { "type": "string", "minLength": 1 },
+        "brand_id": { "type": ["string", "null"] },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "PAUSED", "QUOTA_PAUSED", "COMPLETED", "ARCHIVED", "FAILED"]
+        },
+        "current_phase": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "path": { "type": "string", "minLength": 1 },
+        "latest_video_path": { "type": ["string", "null"] },
+        "latest_qa_score": { "type": ["number", "null"], "minimum": 0, "maximum": 100 }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "memory_type", "updated_at", "entries"],
+      "properties": {
+        "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "memory_type": { "const": "approved-styles" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "policy_note": { "type": "string" },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/approvedStyleEntry" }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "memory_type", "updated_at", "entries"],
+      "properties": {
+        "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "memory_type": { "const": "rejected-styles" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "policy_note": { "type": "string" },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/rejectedStyleEntry" }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "memory_type", "updated_at", "entries"],
+      "properties": {
+        "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "memory_type": { "const": "feedback-history" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "policy_note": { "type": "string" },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/feedbackEntry" }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "memory_type", "updated_at", "entries"],
+      "properties": {
+        "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "memory_type": { "const": "common-mistakes" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "policy_note": { "type": "string" },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/mistakeEntry" }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "memory_type", "updated_at", "entries"],
+      "properties": {
+        "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "memory_type": { "const": "performance-history" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "policy_note": { "type": "string" },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/performanceEntry" }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "memory_type", "updated_at", "projects"],
+      "properties": {
+        "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "memory_type": { "const": "project-index" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "policy_note": { "type": "string" },
+        "projects": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/projectIndexEntry" }
+        }
+      }
+    }
+  ]
+}

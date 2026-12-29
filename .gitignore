@@ -1,0 +1,40 @@
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.cache/
+studio/memory/.cache/
+studio/memory/.locks/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime databases & outputs
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+pixel-office/backend/events.sqlite*
+projects/
+out/
+dist/
+styles/*
+!styles/.gitkeep
+
+# Optional large AI/speech models
+whisper.cpp/
+ggml-*.bin
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "reference-analysis.schema.json",
+  "title": "Film Director Reference Video Analysis Schema",
+  "description": "Validates reference-analysis.json covering all 14 Film Director traits from Section IV with explicit measured/estimated/manual_review_required tagging and copyright non-copying attestation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "analyzed_at",
+    "source_video",
+    "traits",
+    "rights_compliance"
+  ],
+  "definitions": {
+    "confidenceMethod": {
+      "type": "string",
+      "enum": ["measured", "estimated", "manual_review_required"]
+    },
+    "traitAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "summary"],
+      "properties": {
+        "method": { "$ref": "#/definitions/confidenceMethod" },
+        "summary": { "type": "string", "minLength": 1 },
+        "metrics": { "type": "object" },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "slug": { "type": "string", "minLength": 1 },
+    "analyzed_at": { "type": "string", "format": "date-time" },
+    "source_video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "duration_sec", "width", "height", "fps"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "has_audio": { "type": "boolean" }
+      }
+    },
+    "style_json_path": { "type": ["string", "null"] },
+    "contact_sheets": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "traits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene_durations",
+        "cut_points",
+        "shot_types",
+        "camera_movements",
+        "zoom_patterns",
+        "transitions",
+        "motion_intensity",
+        "typography",
+        "color_palette",
+        "caption_placement",
+        "visual_hierarchy",
+        "audio_synchronization",
+        "pattern_interrupts",
+        "storytelling_rhythm"
+      ],
+      "properties": {
+        "scene_durations": { "$ref": "#/definitions/traitAssessment" },
+        "cut_points": { "$ref": "#/definitions/traitAssessment" },
+        "shot_types": { "$ref": "#/definitions/traitAssessment" },
+        "camera_movements": { "$ref": "#/definitions/traitAssessment" },
+        "zoom_patterns": { "$ref": "#/definitions/traitAssessment" },
+        "transitions": { "$ref": "#/definitions/traitAssessment" },
+        "motion_intensity": { "$ref": "#/definitions/traitAssessment" },
+        "typography": { "$ref": "#/definitions/traitAssessment" },
+        "color_palette": { "$ref": "#/definitions/traitAssessment" },
+        "caption_placement": { "$ref": "#/definitions/traitAssessment" },
+        "visual_hierarchy": { "$ref": "#/definitions/traitAssessment" },
+        "audio_synchronization": { "$ref": "#/definitions/traitAssessment" },
+        "pattern_interrupts": { "$ref": "#/definitions/traitAssessment" },
+        "storytelling_rhythm": { "$ref": "#/definitions/traitAssessment" }
+      }
+    },
+    "rights_compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["copied_raw_assets", "style_abstraction_only"],
+      "properties": {
+        "copied_raw_assets": { "type": "boolean", "const": false },
+        "style_abstraction_only": { "type": "boolean", "const": true },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

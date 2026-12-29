@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "transcript.schema.json",
+  "title": "Sound Designer Transcript Schema",
+  "description": "Validates both Studio project transcript.json (including honest NOT_TESTED / NO_AUDIO_INPUT status) and raw whisper.cpp -ojf JSON output (e.g. out/captions/jfk-test/whisper-raw.json).",
+  "definitions": {
+    "studioSegment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_ms", "end_ms", "text"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "start_ms": { "type": "number", "minimum": 0 },
+        "end_ms": { "type": "number", "minimum": 0 },
+        "text": { "type": "string" },
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "speaker": { "type": ["string", "null"] }
+      }
+    },
+    "whisperRawToken": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["text", "timestamps", "offsets"],
+      "properties": {
+        "text": { "type": "string" },
+        "timestamps": {
+          "type": "object",
+          "required": ["from", "to"],
+          "properties": {
+            "from": { "type": "string" },
+            "to": { "type": "string" }
+          }
+        },
+        "offsets": {
+          "type": "object",
+          "required": ["from", "to"],
+          "properties": {
+            "from": { "type": "integer", "minimum": 0 },
+            "to": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "id": { "type": "integer" },
+        "p": { "type": "number" },
+        "t_dtw": { "type": "integer" }
+      }
+    },
+    "whisperRawSegment": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["timestamps", "offsets", "text"],
+      "properties": {
+        "timestamps": {
+          "type": "object",
+          "required": ["from", "to"],
+          "properties": {
+            "from": { "type": "string" },
+            "to": { "type": "string" }
+          }
+        },
+        "offsets": {
+          "type": "object",
+          "required": ["from", "to"],
+          "properties": {
+            "from": { "type": "integer", "minimum": 0 },
+            "to": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "text": { "type": "string" },
+        "tokens": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/whisperRawToken" }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "status", "language", "full_text", "segments"],
+      "properties": {
+        "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["TRANSCRIBED", "NOT_TESTED", "NO_AUDIO_INPUT"]
+        },
+        "language": { "type": "string", "minLength": 2, "maxLength": 10 },
+        "source_audio": { "type": ["string", "null"] },
+        "engine": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "multilingual": { "type": "boolean" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "duration_sec": { "type": ["number", "null"], "minimum": 0 },
+        "word_count": { "type": "integer", "minimum": 0 },
+        "full_text": { "type": "string" },
+        "segments": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/studioSegment" }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "params", "result", "transcription"],
+      "properties": {
+        "systeminfo": { "type": "string" },
+        "model": { "type": "object" },
+        "params": { "type": "object" },
+        "result": { "type": "object" },
+        "transcription": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/whisperRawSegment" }
+        }
+      }
+    }
+  ]
+}

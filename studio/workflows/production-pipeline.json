@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "pipeline_id": "ai-tiktok-production-pipeline-v1",
+  "primary_language": "vi",
+  "concurrency": {
+    "max_parallel_agents": 3,
+    "gemini_only_recommended_parallel": 2,
+    "max_heavy_renders": 1,
+    "max_whisper_processes": 1
+  },
+  "revision_policy": {
+    "max_auto_loops": 3,
+    "require_user_override_beyond_max": true
+  },
+  "auto_post_to_tiktok": false,
+  "phases": [
+    {
+      "phase": 0,
+      "id": "PHASE_0_INTAKE",
+      "name": "Intake & Project Initialization",
+      "lead_agent": "executive-producer",
+      "parallel_agents": [],
+      "outputs": ["brief/production-brief.md", "timeline/production-plan.json", "timeline/task-board.json", "timeline/checkpoint.json"],
+      "gate": "Valid project ID, brand profile loaded, startup memory loaded, baseline assets protected."
+    },
+    {
+      "phase": 1,
+      "id": "PHASE_1_RESEARCH_AND_IDEATION",
+      "name": "Research & Ideation (Parallel Wave)",
+      "lead_agent": "executive-producer",
+      "parallel_agents": ["viral-strategist", "creative-writer", "film-director", "visual-director", "sound-designer"],
+      "outputs": ["analysis/audience-insight.md", "analysis/trend-report.md", "scripts/creative-concepts.md", "analysis/reference-analysis.json", "analysis/asset-manifest.json", "analysis/audio-quality-report.json"],
+      "gate": "No fabricated analytics, no fake footage, measured/estimated/manual_review_required tagged honestly."
+    },
+    {
+      "phase": 2,
+      "id": "PHASE_2_CREATIVE_DEVELOPMENT",
+      "name": "Creative Development & Script Lock",
+      "lead_agent": "creative-writer",
+      "parallel_agents": ["viral-strategist", "film-director", "quality-controller"],
+      "outputs": ["analysis/hook-candidates.json", "analysis/retention-plan.json", "scripts/script-final.md", "scripts/script-timeline.json", "scripts/on-screen-text.json", "storyboard/storyboard.json", "storyboard/shot-list.csv"],
+      "gate": "Quality Controller checks brief compliance, Vietnamese spelling, brand rules, and factual claims."
+    },
+    {
+      "phase": 3,
+      "id": "PHASE_3_PRE_PRODUCTION",
+      "name": "Pre-Production (Branch A vs Branch B)",
+      "lead_agent": "film-director",
+      "branches": {
+        "BRANCH_A_NO_RAW_FOOTAGE": {
+          "condition": "0 usable raw videos in input/raw-videos/",
+          "outputs": ["storyboard/filming-guide.md", "analysis/missing-shots.md"],
+          "policy": "Generate detailed filming guide with camera angles, lighting, duration, action, dialogue, takes, and filename rules. NEVER fabricate footage."
+        },
+        "BRANCH_B_FOOTAGE_READY": {
+          "condition": ">= 1 usable raw video or approved motion-graphics-only brief",
+          "outputs": ["analysis/footage-analysis.json", "analysis/selected-clips.json"],
+          "policy": "Preserve originals read-only, select best takes, flag missing shots, continue unblocked tasks."
+        }
+      }
+    },
+    {
+      "phase": 4,
+      "id": "PHASE_4_PRODUCTION",
+      "name": "Production (Parallel Preparation + Remotion Build)",
+      "lead_agent": "video-editor",
+      "parallel_agents": ["visual-director", "sound-designer", "film-director", "video-editor"],
+      "outputs": ["timeline/timeline-plan.json", "timeline/edit-decision-list.json", "timeline/timeline.json", "analysis/captions.srt"],
+      "gate": "Single-owner file locks respected; at most 1 Whisper process and 1 heavy render."
+    },
+    {
+      "phase": 5,
+      "id": "PHASE_5_ROUGH_CUT",
+      "name": "Rough Cut Preview & Early Review",
+      "lead_agent": "video-editor",
+      "parallel_agents": ["film-director", "viral-strategist", "quality-controller"],
+      "outputs": ["previews/rough-cut.mp4", "timeline/render-report.json"],
+      "gate": "Low-res scale=0.5 preview rendered first; protected baselines untouched."
+    },
+    {
+      "phase": 6,
+      "id": "PHASE_6_POST_PRODUCTION",
+      "name": "Post-Production Polish",
+      "lead_agent": "video-editor",
+      "parallel_agents": ["visual-director", "sound-designer"],
+      "outputs": ["previews/preview-v1.mp4", "timeline/render-report.json"],
+      "gate": "Color grading, transitions, kinetic typography, VN diacritics safe margins, audio ducking (-14..-16 LUFS, <= -1 dBTP)."
+    },
+    {
+      "phase": 7,
+      "id": "PHASE_7_INDEPENDENT_REVIEW",
+      "name": "Independent Quality Control & Revision Loop",
+      "lead_agent": "quality-controller",
+      "parallel_agents": [],
+      "outputs": ["reviews/technical-verification.json", "reviews/qa-contact-sheet.jpg", "reviews/quality-score.json", "reviews/revision-requests.json", "reviews/qa-report.md", "reviews/brand-compliance-report.md", "reviews/final-approval.json"],
+      "gate": "100-pt rubric (>=95 PASS, 90-94 CONDITIONAL_OPTIMIZE, <90 FAIL), 9 zero-tolerance blocking defects, max 3 automatic revision loops."
+    },
+    {
+      "phase": 8,
+      "id": "PHASE_8_FINAL_DELIVERY",
+      "name": "Final Delivery Package (No Auto-Post)",
+      "lead_agent": "executive-producer",
+      "outputs": ["final/final.mp4", "final/final-delivery-report.md", "analysis/captions.srt", "scripts/script-final.md", "timeline/timeline.json", "analysis/publishing-suggestions.md", "reviews/qa-report.md"],
+      "delivery_items": [
+        "Final MP4 (1080x1920, 30fps, H.264, yuv420p, AAC if audio present)",
+        "Subtitle file (captions.srt / captions.json)",
+        "Final Vietnamese script",
+        "Timeline JSON",
+        "Reusable Remotion source project",
+        "Suggested thumbnail frame",
+        "TikTok caption suggestions",
+        "Hashtag suggestions",
+        "Independent QA report",
+        "Unresolved issues list (if any)"
+      ],
+      "auto_post_to_tiktok": false
+    },
+    {
+      "phase": 9,
+      "id": "PHASE_9_CONTINUOUS_IMPROVEMENT",
+      "name": "Continuous Improvement & Memory Update",
+      "lead_agent": "executive-producer",
+      "outputs": ["studio/memory/lessons-learned.md", "studio/memory/feedback-history.json", "studio/memory/approved-styles.json"],
+      "gate": "Explicit user confirmation required for long-term preferences; zero simulated data; zero secrets; strict brand isolation."
+    }
+  ]
+}
