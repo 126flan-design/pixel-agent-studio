@@ -64,7 +64,7 @@ bash scripts/start.sh --mode demo   # macOS / Linux / WSL2
 powershell -File scripts/start.ps1 -Mode demo
 ```
 
-Mở `http://localhost:8765` trên trình duyệt. Các gói ZIP và video demo MP4 đã được đính kèm tại [GitHub Release v1.0.0](https://github.com/126flan-design/pixel-agent-studio/releases/tag/v1.0.0).
+Mở `http://localhost:8765` trên trình duyệt. Xem ghi chú phát hành và tải mã nguồn trực tiếp tại [GitHub Release v1.0.0](https://github.com/126flan-design/pixel-agent-studio/releases/tag/v1.0.0) (tải ZIP trực tiếp: [v1.0.0.zip](https://github.com/126flan-design/pixel-agent-studio/archive/refs/tags/v1.0.0.zip)).
 
 ## 5. Ảnh chụp màn hình
 

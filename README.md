@@ -64,7 +64,7 @@ bash scripts/start.sh --mode demo   # macOS / Linux / WSL2
 powershell -File scripts/start.ps1 -Mode demo
 ```
 
-Open `http://localhost:8765` in your browser. Pre-built ZIP archives and an original showcase MP4 are attached to the [GitHub Release v1.0.0](https://github.com/126flan-design/pixel-agent-studio/releases/tag/v1.0.0).
+Open `http://localhost:8765` in your browser. View release notes and download the source archive from [GitHub Release v1.0.0](https://github.com/126flan-design/pixel-agent-studio/releases/tag/v1.0.0) (direct ZIP: [v1.0.0.zip](https://github.com/126flan-design/pixel-agent-studio/archive/refs/tags/v1.0.0.zip)).
 
 ## 5. Screenshots
 
